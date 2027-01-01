@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\inp}[1]{\textsf{#1}}
+\newcommand{\Rfour}{R(3,3,3,3)}
+\title{An upper bound of 59 for the Ramsey number $\Rfour$}
+\author{Tomoaki Kobayakawa\\ \small MEEQ Inc., Tokyo, Japan\\ \small ORCID: 0009-0004-6716-8016}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We show that every four-colouring of the edges of $K_{59}$ contains a monochromatic triangle, so that
+$\Rfour\le 59$. The previous bounds were $62$ (Fettes, Kramer and Radziszowski, 2004) and $60$
+(Tatarevic, preprint, 2026). The proof first restricts the edges whose colour has degree at least $15$ at one end and
+at most $14$ at the other. It follows that either one colour has degree at least $15$ at every vertex, or every vertex is of one of three simple types.
+In both cases the known three-colourings on $14$, $15$ and $16$ vertices fix large parts of the colouring.
+This reduces the theorem to ten finite statements. The reduction is formalised in Lean~4. The finite statements
+are settled by computer, partly by SAT solving with checked proofs and partly by exhaustive search.
+We also report a proof of $\Rfour\le60$ that is checked completely by the Lean kernel.
+\end{abstract}
+
+\section{Introduction}
+A colouring of the edges of a complete graph is \emph{good} if it has no monochromatic triangle. The Ramsey number
+$\Rfour$ is the least $n$ such that $K_n$ has no good colouring with four colours. Greenwood and Gleason~\cite{GG}
+proved $R(3,3,3)=17$, which gives $\Rfour\le 66$. The best lower bound, $51\le\Rfour$, is due to Chung~\cite{Chu}.
+Upper bounds of $65$ (Whitehead; Folkman), $64$ (S\'anchez-Flores) and $62$ (Kramer, 1995, without a computer) are recorded in~\cite{Slides}.
+Fettes, Kramer and Radziszowski~\cite{FKR} proved $\Rfour\le 62$ with the help of a computer; this is the bound listed in the current edition of
+Radziszowski's survey~\cite{Rad}. A recent preprint of Tatarevic~\cite{Tat} gives $\Rfour\le 60$.
+
+\begin{theorem}\label{thm:main}
+Every four-colouring of the edges of $K_{59}$ contains a monochromatic triangle. Hence $\Rfour\le 59$.
+\end{theorem}
+
+The bound improves the upper bounds obtained by the usual recursion for more colours, and for Schur numbers. Let $S(k)$ be
+the largest $N$ such that $\{1,\dots,N\}$ can be divided into $k$ classes, none containing $x,y,z$ with $x+y=z$
+($x=y$ allowed).
+
+\begin{corollary}\label{cor:schur}
+$R(3^5)\le292$, $R(3^6)\le1\,747$ and $R(3^7)\le12\,224$, where $3^k$ stands for $k$ entries equal to $3$; and $S(7)\le 12\,222$.
+\end{corollary}
+
+Like~\cite{Tat}, our proof uses the classification of small three-coloured neighbourhoods, a Lean reduction and SAT solving.
+We had read~\cite{Tat} before finding this proof, and some ideas are common to both: the distinction between colours of degree at least $15$ at a vertex (called critical there) and the others; the role of edges whose colour is critical at one end only, which for two of the degree profiles are the entrances of~\cite{Tat}; and the use of a three-coloured table to restrict the edges between two neighbourhoods. No formula, program, table or certificate of~\cite{Tat} is used here.
+
+The reduction is different. The main step in~\cite{Tat} bounds, for each degree profile, the number of vertices in whose large neighbourhoods a given vertex lies, and compares these bounds by a count over all vertices. We do not use this count. We take the edges that cross the threshold between $14$ and $15$ as the starting point, whatever the degrees at their ends, and restrict them one at a time. A short argument (Lemma~\ref{lem:uniform}) shows that a colour without such edges is high everywhere or low everywhere, and Proposition~\ref{prop:cases} then leaves only two forms for the whole colouring. After completing the proof we learned of the working draft~\cite{K58}, which aims at $\Rfour\le58$. It does not prove a new bound, but contains an argument of the same kind as Lemma~\ref{lem:uniform}. As far as we know, a complete proof organised in this way has not been given before.
+
+Sections~\ref{sec:thr} and~\ref{sec:red} reduce Theorem~\ref{thm:main} to ten finite statements, and Section~\ref{sec:comp} describes the computations that establish them. Section~\ref{sec:pure} gives the bound proved entirely in Lean, and Section~\ref{sec:cons} derives Corollary~\ref{cor:schur}. The final section states what has been checked, and how.
+
+\section{Degrees and the threshold}\label{sec:thr}
+Throughout, $V$ is a set of $59$ vertices with a good colouring in four colours; we look for a contradiction.
+For a vertex $v$ and a colour $i$ let $N_i(v)$ be the set of vertices joined to $v$ in colour $i$, and $d_i(v)=|N_i(v)|$.
+The following bounds are well known; they rest on $R(3,3,3)=17$~\cite{GG}. No edge inside $N_i(v)$ has colour $i$. So $N_i(v)$ carries a good three-colouring, which has at most $16$ vertices, and
+\begin{equation}\label{eq:deg}
+d_i(v)\le 16,\qquad \sum_i d_i(v)=58,\qquad d_i(v)\ge 58-3\cdot16=10 .
+\end{equation}
+
+\begin{definition}
+Colour $i$ is \emph{high} at $v$ if $d_i(v)\ge 15$, and \emph{low} otherwise. A vertex is \emph{solo} in $i$ if $i$ is its only
+high colour. An edge $sr$ of colour $i$ is a \emph{crossing} from $s$ to $r$ if $i$ is high at $s$ and low at $r$.
+\end{definition}
+
+Since $4\cdot14<58$, each vertex has a high colour. If $v$ is solo in $i$, then $d_i(v)\ge 58-3\cdot14=16$, so its degree is
+$16$ in colour $i$ and $14$ in each other colour.
+
+\begin{lemma}\label{lem:uniform}
+If colour $i$ has no crossing, then $i$ is high at every vertex or low at every vertex.
+\end{lemma}
+\begin{proof}
+Suppose $i$ is high at $v$ and low at $w$. As there is no crossing, $i$ is high on all of $X=N_i(v)$ and low on all of
+$Y=N_i(w)$. So $X$ and $Y$ are disjoint, and no edge between them has colour $i$. No edge inside $X$ or inside $Y$ has colour $i$
+either. Hence $X\cup Y$ carries a good three-colouring on at least $15+10=25$ vertices, contradicting $R(3,3,3)=17$.
+\end{proof}
+
+The lemma is the starting point of the proof: a good colouring either has a crossing, whose two ends are both strongly
+restricted, or has the same high colours everywhere.
+
+\section{The reduction}\label{sec:red}
+\subsection{Ten finite statements}
+Up to renaming the colours there are exactly two good three-colourings of $K_{16}$ \cite{KS}, two of $K_{15}$ \cite{Hei},
+each obtained by deleting a vertex from one of the former, and $115$ of $K_{14}$ \cite{PR}. With the colours fixed, the last number
+becomes $651$. We call these colourings \emph{tables}. If $s$ has high colour $i$ and $r\in N_i(s)$, then a table describes all of $N_i(s)$.
+In this table $r$ has at most five neighbours in each of the three other colours.
+
+For an ordered pair of colours and a vertex $r$, the sets $N_c(r)$ and $N_i(r)$ are regarded as the rows and the columns of a rectangle; its entries are the
+colours of the edges between them. For $x\in N_c(r)$, its \emph{width} is the number of edges of colour $c$ from $x$ to $N_i(r)$. It is at most five.
+The ten statements are the following. Each says that a configuration does not occur in a good four-colouring; except in \inp{m15} and \inp{m16}, the
+colouring has $59$ vertices. Colours denoted by different letters among $c,i,j,k$ are distinct, unless a statement says that $j$ runs over several colours.
+The names are those used in the programs and records. In \inp{one} and \inp{two} they refer to the number of rows of width $4$, in \inp{five} and \inp{four} to the number of neighbours in the first colour, and in \inp{m15} and \inp{m16} to $d_i(r)$; the others are only labels.
+
+\begin{description}
+\item[\inp{m15}, \inp{m16}] A vertex $r$ and colours $c\ne i$ with $d_c(r)\ge15$, and $d_i(r)=15$ (respectively $16$), and fifteen vertices $x\in N_c(r)$,
+each having both $c$ and $i$ high or having $d_c(x)=16$, $d_i(x)=14$, while $c$ is high on all of $N_i(r)$.
+\item[\inp{nm}] An edge $sr$ of colour $i$ with $d_i(s)=16$ such that $r$ has two high colours other than $i$; here $i$ may be high or low at $r$.
+\item[\inp{p}] A crossing from $s$ to $r$ in colour $i$ with $d_i(s)=16$ and $r$ solo.
+\item[\inp{x}] A crossing from $s$ to $r$ in colour $i$ with $d_i(s)=15$, where $r$ has a colour of degree $16$ and a second high colour.
+\item[\inp{five}] A crossing from $s$ to $r$ in colour $c$ with $d_c(s)=15$, where $d_i(r)=d_j(r)=15$ and $r$ has $5$, $5$, $4$ neighbours of
+colours $i,j,k$ in $N_c(s)$. The degree $d_k(r)$ may be $16$.
+\item[\inp{four}] The same with $4$, $5$, $5$ neighbours of colours $i,j,k$, and $d_c(r)=d_k(r)=14$.
+\item[\inp{one}] A vertex $r$, solo in $c$, and a colour $i\neq c$ such that $c$ is high on $N_c(r)\cup N_i(r)$; all rows but at most one have width $5$ and the exceptional one has width $4$ or $5$;
+and all but at most seven rows $x$ (the exceptional one included) have width $5$ and degree at least $14$ in each of the three colours other than $c$.
+\item[\inp{two}] A vertex $r$, solo in $c$, and $i\ne c$ such that $c$ is high on $N_c(r)\cup N_i(r)$; exactly two rows have width $4$ and the others width $5$;
+every row has degree at least $14$ in each of the three colours other than $c$; and each column has between two and five edges of colour $i$ to the rows.
+\item[\inp{weighted}] A vertex $r$, solo in $c$, and $i\ne c$ such that $c$ is high on $N_c(r)\cup N_i(r)$; every row is solo in $c$ or high in $i$; every column is solo in $c$ or has degree $15$ in $i$;
+the numbers $a$, $b$ of vertices low in $i$ among the rows and the columns satisfy $a,b\le4$, or $\{a,b\}=\{5,b'\}$ with $b'\le2$; and some row $x$ has at least $4+\varepsilon$ edges of colour $i$ to the columns, where $\varepsilon=1$ if $i$ is low at $x$ and $\varepsilon=0$ otherwise.
+\end{description}
+
+\begin{theorem}\label{thm:red}
+If none of the ten configurations occurs, then there is no good four-colouring of $K_{59}$.
+\end{theorem}
+This is a theorem of Lean~4, \texttt{Schur.upperOfTenLocal}, contained in a single file that uses only the standard library. Its only axioms are the three standard ones (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The rest of this section gives the proof in ordinary form. It follows the Lean proof, with small differences in a few steps.
+
+The table shows why ten statements suffice. In each line, if the configurations on the left do not occur, the conclusion follows, given the lines above it. The last two lines remove the only two cases that are left.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Assumed not to occur&Conclusion&Proved in\\\midrule
+\inp{nm}, \inp{p}, \inp{x}, \inp{five}, \inp{four}&crossings only from degree $15$ to a solo vertex&Proposition~\ref{prop:cross}\\
+(the same)&the whole colouring is of form (a) or (b)&Proposition~\ref{prop:cases}\\
+\inp{m15}, \inp{m16}, \inp{one}, \inp{two}&(a) is impossible&Proposition~\ref{prop:common}\\
+\inp{weighted}&(b) is impossible&Proposition~\ref{prop:fork}\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{Restricting crossings}
+\begin{proposition}\label{prop:cross}
+Assume \inp{nm}, \inp{p}, \inp{x}, \inp{five} and \inp{four} do not occur. Let $sr$ be an edge of colour $i$ with $i$ high at $s$.
+\begin{enumerate}
+\item[(i)] If $d_i(s)=16$, then $i$ is high at $r$.
+\item[(ii)] If $r$ is not solo, then $i$ is high at $r$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $i$ be low at $r$. If $r$ is not solo, it has two high colours, both different from $i$. If $d_i(s)=16$, this is excluded by \inp{nm}; and if $r$ is solo, $d_i(s)=16$ is excluded by \inp{p}.
+This proves (i). For (ii) let $d_i(s)=15$ and let $r$ be not solo. If some colour has degree $16$ at $r$, use \inp{x}. Otherwise all degrees at $r$ are at most $15$.
+The other $14$ vertices of $N_i(s)$ are joined to $r$ in three colours, at most five times in each, so the numbers are $5,5,4$. If two of the colours with five neighbours
+have degree $15$ at $r$, we are in \inp{five}. If not, exactly two colours have degree $15$ at $r$, one of them is the colour with four neighbours, and the two others have degree $14$, because the sum is $58$. This is \inp{four}.
+\end{proof}
+
+\subsection{Two global cases}
+\begin{proposition}\label{prop:cases}
+Assume in addition to the conclusions of Proposition~\ref{prop:cross} that \inp{nm} does not occur. Then one of the following holds.
+\begin{enumerate}
+\item[(a)] Some colour $c$ is high at every vertex.
+\item[(b)] There are colours $c\ne i$ such that every vertex is solo in $c$, solo in $i$, or high in both, and there are solo vertices of both kinds.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If no colour has degree $16$ anywhere, there is no solo vertex, so by (ii) there is no crossing. By Lemma~\ref{lem:uniform} the set of high colours is the same at every vertex, and (a) holds. So assume that some colour has degree $16$ somewhere.
+
+Let $d_c(s)=16$ and $X=N_c(s)$. By (i), $c$ is high on $X$. Every vertex $v\notin X$ has an edge of colour $c$ to $X$, since otherwise $X\cup\{v\}$ would carry a good three-colouring on $17$ vertices.
+By (ii), $c$ is then high at $v$ unless $v$ is solo in another colour. So for each colour $c$ of degree $16$ somewhere,
+\begin{equation}\label{eq:either}
+\text{every vertex is high in $c$ or solo in a colour other than $c$.}
+\end{equation}
+Suppose (a) fails. Then there is a vertex $v$ solo in some $i\ne c$. Its degree in $i$ is $16$, so \eqref{eq:either} holds for $i$ too, and since $i$ is not high everywhere there is also a vertex solo in a colour other than $i$.
+It remains to show that no third colour $k$ has degree $16$ anywhere. If one had, every vertex that is not solo would be high in $c$, $i$ and $k$ by \eqref{eq:either}. By \inp{nm} such a vertex is not in $X$. So all vertices of $X$ are solo, and, being high in $c$, solo in $c$, with degree $16$ in $c$.
+But $v$ is joined to some $x\in X$ in colour $c$, and (i) makes $c$ high at $v$, a contradiction. Hence solo vertices are solo in $c$ or in $i$, both kinds exist, and all other vertices are high in both.
+\end{proof}
+
+\subsection{Three facts on small colourings}
+\begin{lemma}\label{lem:tables}
+Take a good three-colouring on $n\ge15$ vertices, and let $j$ be one of its colours.
+\begin{enumerate}
+\item[(1)] The graph of colour $j$ is connected.
+\item[(2)] Two vertices have at most two common neighbours in colour $j$.
+\item[(3)] If four vertices form a cycle in colour $j$, every other vertex has an edge of colour $j$ to the cycle.
+\item[(4)] If $n=15$, exactly five vertices have degree $4$ in colour $j$ and ten have degree $5$. Any five vertices with no edge of colour $j$ between them include at least two of degree~$4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) This is Lemma~5.2 of~\cite{Tat}; we repeat the proof. All degrees are at most $5$, hence at least $n-11$. If there were two components, take an edge in each. The two ends of an edge have disjoint neighbourhoods, so each component
+has at least $2(n-11)$ vertices, and $4(n-11)>n$. (An isolated vertex is impossible, as $n-11>0$.)
+(2) and (4) can be read off from the two tables on $16$ vertices and their vertex-deleted subgraphs. For (3), first let $n=16$. All degrees in colour $j$ are $5$, so $12$ edges of colour $j$ leave the cycle. A vertex outside cannot be joined in colour $j$ to two neighbouring vertices of the cycle, nor, by (2), to two opposite ones, since these already have two common neighbours. So each of the $12$ vertices outside receives exactly one edge. The case $n=15$ follows, as every such colouring extends to $16$ vertices. Statement (2) and the statements derived from (4) that are needed below are also proved in Lean.
+\end{proof}
+
+\begin{lemma}\label{lem:layers}
+Take a good three-colouring on $15$ or $16$ vertices with colours $e,k,l$, and let $P$, $Q$ be disjoint sets of vertices such that $k$ does not occur inside $P$ or inside $Q$ and $e$ does not occur between $P$ and $Q$.
+\begin{enumerate}
+\item[(1)] $|P|,|Q|\le5$, and if $|P|=5$, then $|Q|\le1$.
+\item[(2)] If $|P|=4$ and $|Q|\ge3$, then the edges of colour $l$ in $P$ form a $4$-cycle and its two diagonals have colour $e$.
+\item[(3)] If $|P|=4$ and $|Q|\ge3$, and $W$ is a set of five vertices disjoint from $Q$ with no edge of colour $e$ inside, then $|W\cap P|\le1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$|P|\le5$ since $R(3,3)=6$. The rest is a finite check in the two tables on $16$ vertices, for all assignments of the names $e,k,l$ to the colours. There are $192$ sets $P$ with five vertices, $192$ sets $P$ with four vertices for which a suitable $Q$ exists, and $3\,840$ triples $(P,Q,W)$ with $|Q|=3$ in (3). The case of $15$ vertices follows, as every such colouring extends to $16$ vertices. The check has been done by two separate programs, one of them inside the Lean kernel.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let $X$, $Y$ be disjoint sets of at least $11$ vertices in a good four-colouring, and let only two colours, $j$ and $k$, occur between them. Then one of $j,k$ occurs neither inside $X$ nor inside $Y$.
+\end{lemma}
+\begin{proof}
+Let $xx'$ be an edge of colour $j$ inside $X$. The neighbours of $x$ in $Y$ of colour $j$ are joined to $x'$ in colour $k$, so neither $j$ nor $k$ occurs among them, and there are at most five of them, since $R(3,3)=6$.
+The same holds with $j,k$ or $X,Y$ exchanged. As $|X|,|Y|\ge11$, no vertex has edges of both colours $j$ and $k$ inside its own set.
+
+Suppose $Y$ contains an edge $uu'$ of colour $k$ and an edge $vv'$ of colour $j$. Label $x\in X$ by the colour of $xu$ if $x$ has an edge of colour $j$ inside $X$, and by the colour of $xv$ otherwise.
+Let $xx'$ be an edge of colour $j$ in $X$. If $xu,x'u$ both have colour $j$, there is a monochromatic triangle; if both have colour $k$, then $xu'$ and $x'u'$ have colour $j$, again a triangle. So the labels differ. In the same way the labels differ at the ends of
+an edge of colour $k$. Hence each label class contains neither $j$ nor $k$ and has at most five vertices, a contradiction.
+
+So one colour, say $j$, does not occur inside $Y$. Each $x\in X$ has at most five neighbours of colour $k$ in $Y$, hence at least six of colour $j$. By the first paragraph no edge inside $X$ has colour $j$.
+\end{proof}
+
+\subsection{A colour that is high everywhere}
+\begin{proposition}\label{prop:common}
+Assume the conclusions (i) and (ii) of Proposition~\ref{prop:cross}, that \inp{nm} does not occur, and that some colour is high at every vertex. Then one of \inp{m15}, \inp{m16}, \inp{one}, \inp{two} occurs.
+\end{proposition}
+We assume that none of the four occurs and derive a contradiction. Let $c$ be high everywhere, and call the other colours $1,2,3$. A solo vertex is solo in $c$. Let $P$ be the set of solo vertices, $B$ the set of the others, and $A_i$ the set of vertices whose high colours are exactly $c$ and $i$.
+By Proposition~\ref{prop:cross}(ii), an edge of colour $j$ between two vertices of $B$ has $j$ high at both ends or low at both ends. In particular, for $\{i,j,k\}=\{1,2,3\}$,
+\begin{equation}\label{eq:between}
+\text{only the colours $c$ and $k$ occur between $A_i$ and $A_j$.}
+\end{equation}
+
+\paragraph{Step 1: every $r\in P$ has at least six neighbours of colour $c$ in $B$.}
+Let $e=|N_c(r)\cap B|$. A row $x\in N_c(r)$ has $d_c(x)-1\in\{14,15\}$ edges of colour $c$ to the three other neighbourhoods of $r$, at most five to each. So its width with respect to each colour $i$ is $4$ or $5$, and the three total widths add up to
+\begin{equation}\label{eq:width}
+240-|\{x\in N_c(r):d_c(x)=15\}|\ \ge\ 240-e .
+\end{equation}
+If $e\le5$, some $i$ has total width at least $79$, so at most one row has width $4$. The solo rows have width $5$ and degree $14$ in the colours other than $c$. This is \inp{one}.
+
+\paragraph{Step 2: no vertex has three high colours.}
+Let $D$ be the set of such vertices and $d\in D$. By \inp{nm}, a vertex of degree $16$ in colour $c$ has no neighbour of colour $c$ in $D$. So $N_c(d)\subseteq B$. By Lemma~\ref{lem:tables}(1) and the remark before \eqref{eq:between}, all vertices of $N_c(d)$ have the same high colours.
+Since $59\cdot15$ is odd, there is a vertex $r$ with $d_c(r)=16$. No vertex of $N_c(r)$ is in $D$, and $d$ has a neighbour of colour $c$ in $N_c(r)$. Hence $N_c(d)\subseteq A_i$ for some $i$. In particular no edge of colour $c$ joins two vertices of $D$.
+
+\emph{Colour $i$ is high at $d$.} Otherwise the other two colours are high at $d$ and low on $A_i$, so all edges from $d$ to $A_i$ have colour $c$. Thus $A_i=N_c(d)$; let $m=|A_i|\in\{15,16\}$. Let $U$ be the union of the other two sets $A_j$, $e=|U|$ and $f=|D|$.
+By \eqref{eq:between}, a vertex of $U$ is joined to $A_i$ in $c$ and one further colour. The latter occurs at most five times, as $c$ does not occur inside $A_i$. So each $u\in U$ has at least $m-5$ neighbours of colour $c$ in $A_i$. Any two such sets meet, so $c$ does not occur inside $U$, nor between $d$ and $U$. Hence $e+1\le16$.
+We bound the sum of $d_c$ over $B$. By Step~1, and since $P$ and $D$ are not joined in colour $c$, the edges to $P$ contribute at least $6(59-m-e-f)$, those between $A_i$ and $U$ at least $2(m-5)e$, those at $D$ at least $30f$ (they go from $D$ to $A_i\cup U$, since no edge of colour $c$ joins $D$ to $P$ or to $D$, and they are counted at both ends). The sum is at most $16(m+e+f)$. Therefore
+\[354-22m+8f+(2m-32)e\le0 .\]
+For $m=16$ this is false, and for $m=15$ the left side is at least $24+8-30>0$.
+
+So $i$ is high at $d$ and on $N_c(d)$, and $c$ is high on $N_i(d)$. Fifteen vertices of $N_c(d)$ and $N_i(d)$ give \inp{m15} or \inp{m16}. Hence $D=\emptyset$ and $B=A_1\cup A_2\cup A_3$.
+
+\paragraph{Step 3: degrees in $B$.}
+Suppose $d_i(s)=16$ for some $i\ne c$. By \eqref{eq:either} every vertex is solo in $c$ or high in $i$. So fifteen vertices of $N_c(s)$ together with $N_i(s)$ form \inp{m16}. Hence $d_i\le15$ for $i\ne c$, and for $x\in A_i$ the degrees in $c$, $i$ and the two other colours are
+\begin{equation}\label{eq:profiles}
+(15,15,14,14)\quad\text{or}\quad(16,15,14,13)\ \text{ in some order of the last two.}
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:fourteen}
+|N_c(x)\cap(P\cup A_i)|\le14\quad\text{for }x\in A_i,
+\end{equation}
+since fifteen such vertices with $N_i(x)$ would form \inp{m15}.
+
+If $P$ were empty, no edge would be a crossing, and by Lemma~\ref{lem:uniform} all vertices would lie in the same $A_i$. Then colour $i$ would have degree $15$ at all $59$ vertices, which is impossible. So $P\ne\emptyset$.
+
+\paragraph{Step 4: some $r\in P$ has at most six neighbours of colour $c$ in $B$.}
+Suppose every vertex of $P$ has at least seven. Let $v$ be any vertex. If $N_c(v)$ meets exactly two of the sets $A_i$, all edges between the two parts have one colour. So each part has at most five vertices, and by Lemma~\ref{lem:tables}(2) if one has at least three, the other has only one. If $N_c(v)$ meets all three, only one colour is left inside each part, which has at most two vertices. So
+\begin{equation}\label{eq:six}
+\text{if $N_c(v)$ meets more than one $A_i$, then $|N_c(v)\cap B|\le6$.}
+\end{equation}
+Hence for $p\in P$ the set $N_c(p)\cap B$ lies in a single $A_i$, the \emph{target} of $p$. A target contains seven vertices with no edge of colour $c$ between them, namely any seven of $N_c(p)\cap B$ for a vertex $p$ with this target; these are meant by ``the seven vertices'' below. By \eqref{eq:between}, every vertex of $B$ outside a target has at least two neighbours of colour $c$ in it.
+
+\emph{If there are two targets, the third set $A_i$ is empty.} Let $A_1$, $A_2$ be targets and $x\in A_3$. Then $N_c(x)$ contains at least two vertices of each, and by the above exactly two of each. They form a cycle of colour $3$. A vertex of $A_3\cap N_c(x)$ would have no edge of colour $3$ to this cycle, against Lemma~\ref{lem:tables}(3).
+So $N_c(x)$ contains at least $11$ vertices of $P$, all with target $A_3$. Between them, and between them and $A_1$, there is no edge of colour $c$. With the seven vertices of $A_1$ we get $18$ vertices without colour $c$, a contradiction.
+
+\emph{Two targets.} Let them be $A=A_1$ and $C=A_2$ with $a=|A|\ge b=|C|$. Only $c$ and $3$ occur between them. Let $P_A$, $P_C$ be the sets of vertices of $P$ with these targets.
+
+Let $b\ge11$. By Lemma~\ref{lem:two}, $c$ or $3$ is missing inside both sets. It is not $3$, as the seven vertices above would then use two colours only. So $c$ is missing, and $a,b\le16$. For $x\in A$ the set $(N_c(x)\cap P)\cup C$ contains no edge of colour $c$, so $|N_c(x)\cap P|\le16-b\le5$; likewise for $C$. The number of edges of colour $c$ between $P$ and $B$ is therefore at most $5\cdot32=160$, but at least $7(59-32)=189$.
+
+Let $7\le b\le10$. Two vertices of $P_C$ have a common neighbour of colour $c$ in $C$, so $c$ does not occur inside $P_C$. Adding the seven vertices of $A$, we get $|P_C|\le9$. If $yz$ is an edge of colour $c$ inside $C$, then $N_c(y)$ meets both $A$ and $C$, so by \eqref{eq:six} it contains at least nine vertices of $P$, that is, all of $P_C$. The same holds for $z$, which gives a triangle. So $c$ does not occur inside $C$.
+Let $y\in C$. If all edges from $y$ inside $C$ had colour $3$, then at least six vertices would be coloured with two colours only. So there is an edge $yz$ in $C$ of colour $i\in\{1,2\}$. In $N_i(y)$, $z$ has at most five neighbours in each colour other than $i$, so it has at least $d_i(y)-11$ of colour $c$. They are not in $C$, and not in $A$, since $y$ is joined to $A$ in colours $c$ and $3$. So they lie in $P_C$. Their number is at least $2$ for $i=1$ and at least $4$ for $i=2$.
+Vertices of $C$ with no edge of colour $2$ inside $C$ span neither $c$ nor $2$, so there are at most five. Hence at least $4b-10$ edges between $C$ and $P_C$ have a colour other than $c$. On the other hand, a vertex of $P_C$ has at most $b-7$ such edges, so there are at most $9(b-7)$. This gives $5b\ge53$, a contradiction.
+
+\emph{One target.} Let it be $A=A_1$. By \eqref{eq:fourteen}, $C=B\setminus A$ is not empty. A vertex $u\in C$ has no neighbour of colour $c$ in $P$, so by \eqref{eq:six} $N_c(u)$ lies in one $A_i$; as it meets $A$, $N_c(u)\subseteq A$.
+Let $u,v\in C$. The edge $uv$ does not have colour $c$. Suppose it has a colour $i$ that does not occur between $u$ and $A$. As above, $v$ has at least $d_i(u)-11\ge2$ neighbours of colour $c$ in $N_i(u)$. They lie in $A$, a contradiction. If $u\in A_2$, the colours $1$ and $2$ do not occur between $u$ and $A$, and if $u\in A_3$, $1$ and $3$ do not. So $C$ lies in one set, say $A_2$, since between $A_2$ and $A_3$ only $c$ and $1$ occur. Inside $C$ only colour $3$ occurs, so $|C|\le2$.
+
+By \eqref{eq:fourteen} every $x\in A$ has a neighbour of colour $c$ in $C$. If $|C|=1$, then $|A|\le16$. If $C=\{u,v\}$, the vertices of $A$ not joined to $u$ in colour $c$ are joined to $u$ in colour $3$ and to $v$ in colour $c$, so there are at most five. In both cases $|A|\le21$.
+Let $u\in C$ and $Y=N_2(u)$. Then $|Y|=15$ and $Y\subseteq P$. Each vertex of $Y$ has at least seven neighbours of colour $c$ in $A$. Give weight $1$ to the five vertices of $Y$ having degree $4$ in colour $c$ inside $Y$, and weight $2$ to the ten others. The edges of colour $c$ between $Y$ and $A$, weighted at $Y$, have total weight at least $7(5+20)=175$.
+For $x\in A$, neither $c$ nor $2$ occurs inside $N_c(x)\cap Y$, so this set has at most five vertices. Its weight is at most $8$: clearly if it has at most four vertices, and by Lemma~\ref{lem:tables}(4) if it has five. So the total is at most $8\cdot21=168$, a contradiction.
+
+\paragraph{Step 5: the end of case (a).}
+Take $r$ as in Step~4. By Step~1 exactly six vertices of $N_c(r)$ are in $B$. By \eqref{eq:width} the three total widths add up to at least $234$. None is $79$ or more, for this would be \inp{one}, now with at most six exceptional rows. So each is $78$, and all six vertices of $N_c(r)\cap B$ have degree $15$ in $c$. By \eqref{eq:profiles} all rows have degree at least $14$ in each colour. For any $i\ne c$, exactly two rows have width $4$.
+A column $y\in N_i(r)$ has $d_i(y)\ge13$ and at most five neighbours of colour $i$ in each of the other neighbourhoods of $r$. So it has between two and five in $N_c(r)$. This is \inp{two}, and Proposition~\ref{prop:common} is proved.\qed
+
+\subsection{Two kinds of solo vertices}
+\begin{proposition}\label{prop:fork}
+Assume the conclusions (i) and (ii) of Proposition~\ref{prop:cross}, that \inp{nm} does not occur, and case (b) of Proposition~\ref{prop:cases}. Then \inp{weighted} occurs, possibly with $c$ and $i$ exchanged.
+\end{proposition}
+Let $A$ and $C$ be the sets of vertices solo in $c$ and in $i$, and $B$ the rest; vertices of $B$ are high in both. By Proposition~\ref{prop:cross}(i), neither $c$ nor $i$ occurs between $A$ and $C$.
+For $x\in A$ let $a_x$, $b_x$ be the numbers of its neighbours of colours $c$ and $i$ in $A$; define them in the same way for $x\in C$, inside $C$.
+
+\paragraph{Heavy rows.}
+Let $r\in A$, $X=N_c(r)$ and $Y=N_i(r)$. Then $|X|=16$ and $|Y|=14$. Neither meets $C$, so $c$ is high on both. The columns in $B$ have degree $15$ in $i$, since $i$ is low at $r$. For $x\in X$ let $w(x)$ be the number of its edges of colour $i$ to $Y$. A row $x$ is \emph{heavy} if $x\in B$ and $w(x)\ge4$, or $x\in A$ and $w(x)\ge5$.
+
+A column $y$ has at least $d_i(y)-11$ neighbours of colour $i$ in $X$, which is $4$ if $y\in B$ and $3$ if $y\in A$. So $\sum_x w(x)\ge56-b_r$. If no row is heavy, $\sum_x w(x)\le48+a_r$, and so $a_r+b_r\ge8$. Therefore
+\begin{equation}\label{eq:seven}
+\text{if some $r\in A$ has $a_r,b_r\le5$ and $a_r+b_r\le7$, then \inp{weighted} occurs.}
+\end{equation}
+The same holds for $C$, with $c$ and $i$ exchanged.
+
+\paragraph{Both sets have at least $11$ vertices.}
+Suppose \inp{weighted} does not occur. By Lemma~\ref{lem:two} a colour $k\ne c,i$ is missing inside $A$ and inside $C$. Let $l$ be the fourth colour. Only $k$ and $l$ occur between $A$ and $C$. Inside $A$ and inside $C$ only $c,i,l$ occur, so each vertex has at most five neighbours of each colour in its own set, and $a_x+b_x\ge8$ by \eqref{eq:seven}. Let $n=|A|$ and $m=|C|$. A vertex of $A$ has at most $n-9$ neighbours of colour $l$ in $A$; the same is true for $C$ and $m-9$.
+
+A vertex $x\in A$ has $16-a_x\ge11$ edges of colour $c$ and $14-b_x\ge9$ edges of colour $i$ to $B$, and none of these colours to $C$; for $C$ the two colours change roles.
+For $s\in B$ let $u,v$ be the numbers of vertices of $A$ and of $C$ in $N_c(s)$, and $u',v'$ those in $N_i(s)$. Lemma~\ref{lem:layers} applies to $A$ and $C$ inside $N_c(s)$ with $e=i$, and inside $N_i(s)$ with $e=c$. In particular
+\begin{equation}\label{eq:layer}
+3u+v\le16,\qquad u'+3v'\le16,\qquad u+v\le8,\qquad u'+v'\le8 .
+\end{equation}
+We count the edges between $B$ and $A\cup C$ in the colours $c$ and $i$, giving weight $3$ to those whose colour is the high colour of the solo end, and weight $1$ to the others. Each solo vertex contributes at least $3\cdot11+9=42$, and each $s\in B$ at most $32$. So $42(n+m)\le32(59-n-m)$, and $n+m\le25$. By symmetry we may assume $n\le m$. Then $n\in\{11,12\}$.
+
+\emph{The case $n=11$.} Each vertex of $A$ has at most two neighbours of colour $l$ in $A$. Suppose $a_x=5$ for some $x\in A$, and let $W=N_c(x)\cap A$. Inside $W$ only $i$ and $l$ occur, so each of them forms a $5$-cycle, and no edge of colour $l$ leaves $W$ inside $A$. A vertex of $A\setminus W$ has at most two edges of colour $i$ to $W$, since three would give a triangle of colour $l$. So it has at least three of colour $c$. Two such vertices have a common neighbour of colour $c$ in $W$, hence $c$ does not occur among the six vertices of $A\setminus W$, a contradiction. This argument used only that $c$ does not occur inside the five-element set $W$. The same argument applies to $i$. Hence $a_x=b_x=4$ for all $x\in A$, no five vertices of $A$ are without edges of colour $c$, and none are without edges of colour $i$.
+
+Suppose four vertices of $A$ form a cycle in colour $l$ and a diagonal $yz$ has colour $i$. The three other neighbours $t$ of $y$ of colour $i$ in $A$ are not on the cycle. The edge $zt$ has not colour $i$, and not colour $l$, since $z$ already has two such neighbours. So it has colour $c$. Then neither $i$ nor $c$ occurs among the three vertices $t$, a contradiction. The same holds with $c$ in place of $i$. By Lemma~\ref{lem:layers}, therefore, $u\le4$, and $u=4$ implies $v\le2$; the same is true for $u'$ and $v'$. Together with Lemma~\ref{lem:layers}(1) and~(2) this gives $2u+v\le10$ and $2u'+v'\le10$.
+
+Each vertex of $A$ has exactly $30-8=22$ edges of colours $c,i$ to $B$. If $m=11$, the same holds for $C$, so also $v,v'\le4$, and $v=4$ implies $u\le2$. Hence $u+v\le6$ and $u'+v'\le6$, and $22\cdot22\le12\cdot37$, which is false. If $m\ge12$, each vertex of $C$ has at least $20$ such edges, so $2\cdot22\cdot11+20m\le20(48-m)$, that is, $40m\le476$, which is false.
+
+\emph{Two squares.} Let $n=12$. We claim that no $s\in B$ has $u=u'=4$ and $v,v'\ge3$. Suppose $s$ is such a vertex, and let $D=N_c(s)\cap A$ and $F=N_i(s)\cap A$. By Lemma~\ref{lem:layers}(2), each of $D$ and $F$ is a $4$-cycle in colour $l$, with diagonals of colour $i$ in $D$ and of colour $c$ in $F$. By Proposition~\ref{prop:cross}(i), $d_c(s)=d_i(s)=15$, because $N_c(s)$ meets $C$ and $N_i(s)$ meets $A$.
+Let $x\in D$. Besides $s$ it has $15$ neighbours of colour $c$, none in $N_c(s)$ and at most five in each of the three other neighbourhoods of $s$. So exactly five are in $N_i(s)$; call this set $W$. Colour $c$ does not occur inside $W$, and $W$ does not meet $C$. By Lemma~\ref{lem:layers}(3), $x$ has at most one edge of colour $c$ to $F$.
+
+Consider the $16$ edges between $D$ and $F$. At most four have colour $c$. A vertex of $F$ has at most one edge of colour $i$ to each of the two diagonals of $D$, so at most eight edges have colour $i$. Every vertex of $A$ has at most three neighbours of colour $l$ in $A$, so each vertex of $F$ has at most one in $D$, and at most four edges have colour $l$. Colour $k$ does not occur. So equality holds everywhere: each vertex of $D\cup F$ has one edge of colour $c$, two of colour $i$ and one of colour $l$ to the other square. In particular it has three neighbours of colour $l$ in $D\cup F$, and none in $Z=A\setminus(D\cup F)$, where $|Z|=4$.
+
+If a vertex $x\in D\cup F$ had $b_x=5$, the five vertices of $N_i(x)\cap A$ would form a $5$-cycle in colour $l$. Three or two of them are in $D\cup F$ and the others in $Z$, but $l$ does not occur between these sets, a contradiction. So $b_x\le4$ and $a_x\ge4$ on $D\cup F$. Take an edge $xy$ of colour $c$ with $x\in D$ and $y\in F$. In $D\cup F$, $x$ has one neighbour of colour $c$ and $y$ has two. So they have at least three and two such neighbours in $Z$, hence a common one, a contradiction. The claim holds for $C$ in the same way if $m=12$.
+
+\emph{The case $n=12$.} Suppose $a_x+b_x=10$. The five vertices of $N_c(x)\cap A$ form a $5$-cycle in colour $l$, and so do those of $N_i(x)\cap A$. All ten have at least two neighbours of colour $l$ in $A$, so their sums $a+b$ are at most $9$. Hence at most two vertices of $A$ have sum $10$, and $A$ has at least $12\cdot30-(2\cdot10+10\cdot9)=250$ edges of colours $c,i$ to $B$.
+For $s\in B$ let $t=u+v+u'+v'$ and $h=u+u'$. If $t\ge15$, one of the two neighbourhoods has four vertices of each kind, and the other has $4$ and at least $3$, by Lemma~\ref{lem:layers}(1). So one of $A$, $C$ contributes four vertices to each, and the other at least three.
+
+If $m=12$, the claim gives $t\le14$, and $2\cdot250\le14\cdot35=490$, a contradiction. If $m=13$, the claim for $A$ shows that $t\ge15$ is possible only with $t=15$ and $h=7$. If $t\le14$, then $h\le10$. In both cases $3t+h\le52$. The vertices of $C$ have at least $20$ edges each, so $4\cdot250+3\cdot260\le52\cdot34$, that is, $1780\le1768$, a contradiction. So \inp{weighted} occurs.
+
+\paragraph{One set has at most ten vertices.}
+Let it be $A$, with $n=|A|\le10$ and $|A|\le|C|$. (Otherwise exchange $c$ and $i$.)
+\begin{lemma}\label{lem:tiny}
+Either some $x\in A$ has $a_x,b_x\le5$ and $a_x+b_x\le7$, or $n=10$ and $a_x=b_x=4$ for all $x\in A$.
+\end{lemma}
+\begin{proof}
+Suppose the first alternative fails. We first show: if $Q\subseteq A$ is not empty, $c$ does not occur inside $Q$ and $a_x+b_x\ge8$ for all $x\in Q$, then $|Q|\le2n-16$. Let $q=|Q|$. Each $x\in Q$ has at least $8-(n-q)$ neighbours of colour $i$ in $Q$. If this number is positive, take an edge of colour $i$ in $Q$. Its ends have disjoint neighbourhoods, so $2(8-n+q)\le q$. If it is not positive, then $q\le n-8\le 2n-16$ when $n\geq 8$, and for $n<8$ no vertex has $a_x+b_x\ge8$. The same holds with $c$ and $i$ exchanged.
+
+Suppose $a_v\ge6$, and let $Q=N_c(v)\cap A$. Then $a_x\le n-|Q|\le4$ for $x\in Q$. Since $|Q|\ge6>2n-16$, some $u\in Q$ has $a_u+b_u\le7$, and so $b_u\ge6$. At most four of its neighbours of colour $i$ are outside $Q$; let $w$ be one inside. The neighbourhoods of $u$ and $w$ in colour $i$ are disjoint and do not contain $v$, so $b_w\le9-6=3$. With $a_w\le4$ this is the first alternative. The case $b_v\ge6$ is symmetric.
+So $a_x,b_x\le5$ and $a_x+b_x\ge8$ for all $x$. The sets $N_c(x)\cap A$ and $N_i(x)\cap A$ then have at most $2n-16$ vertices each. Hence $8\le4n-32$, so $n=10$ and $a_x=b_x=4$.
+\end{proof}
+
+In the first case of Lemma~\ref{lem:tiny}, \inp{weighted} occurs by \eqref{eq:seven}.
+
+In the second case, count triples $(r,x,y)$ with $r,x\in A$ joined in colour $c$ and $y$ joined to both in colour $i$. There are $40$ ordered pairs $(r,x)$. A heavy row for some $r\in A$ gives \inp{weighted}, since $a_r=b_r=4$. If there is none, there are at most $4\cdot40=160$ triples. For a vertex $y$ let $Q=N_i(y)\cap A$ and $q=|Q|$. Colour $i$ does not occur inside $Q$, and each vertex of $A$ has only one neighbour in $A$ of a colour other than $c,i$. So each vertex of $Q$ has at least $q-2$ neighbours of colour $c$ in $Q$. The number of ordered pairs in $Q$ joined in colour $c$ is even, and so it is at least $4q-8$ (for $q=3$ it is at least $3$, hence at least $4$). The sum of $q$ over all $y$ is $10\cdot14=140$. For $y\in C$ we have $q=0$, and $|C|\ge10$. So there are at least $4\cdot140-8\cdot49=168$ triples, a contradiction. This proves Proposition~\ref{prop:fork}.\qed
+
+Theorem~\ref{thm:red} follows from Propositions~\ref{prop:cross}, \ref{prop:cases}, \ref{prop:common} and~\ref{prop:fork}.
+
+\section{The computations}\label{sec:comp}
+For each statement the tables are placed on the neighbourhoods involved in all possible ways, up to symmetry. This gives a list of instances, and each instance is shown to have no solution.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+\multicolumn{5}{@{}l}{\emph{SAT solving with checked proofs}}\\
+Input & Instances & Formulas & Proof bytes & Second computation\\\midrule
+\inp{nm} & $8\,260$ & $3\,192$ & $77\,156\,728\,367$ & complete\\
+\inp{x} & $17\,478$ & $4\,322$ & $133\,099\,137\,096$ & complete\\
+\inp{five} & $19\,674$ & $6\,558$ & $202\,570\,691\,950$ & complete\\
+\inp{four} & $16\,680$ & $16\,680$ & $1\,201\,133\,533\,175$ & complete\\
+\inp{p} & $115\,905$ & $5\,261$ & $382\,379\,373\,160$ & complete\\
+Total & $177\,997$ & $36\,013$ & $1\,996\,339\,463\,748$ & \\\midrule
+\multicolumn{5}{@{}l}{\emph{Exhaustive search}}\\
+Input & Pairs of tables & Search nodes & & Second computation\\\midrule
+\inp{m15} & $4$ & $210\,374\,005$ & & complete\\
+\inp{m16} & $4$ & $6\,924\,982$ & & complete\\
+\inp{one} & $664$ & $6\,938\,369\,726$ & & complete\\
+\inp{two} & $664$ & $24\,630\,396\,437$ & & complete\\
+\inp{weighted} & $664$ & $16\,245\,770\,252$ & & complete\\
+Total & $2\,000$ & $48\,031\,835\,402$ & & \\\bottomrule
+\end{tabular}
+\caption{The finite inputs. The numbers are those of the main computation, which is complete. The second computation divides some inputs differently; it was completed on 1 January 2027. No instance has a solution.}\label{tab:inputs}
+\end{table}
+
+\paragraph{Three tables placed together (\inp{nm}, \inp{p}, \inp{x}, \inp{five}, \inp{four}).}
+Let $sr$ be the edge in question, of colour $i$ (called $c$ in \inp{five} and \inp{four}). The table on $N_i(s)$ contains $r$, and its intersections with the neighbourhoods of $r$ are known.
+Two more tables are placed on two neighbourhoods of $r$, which are disjoint from each other and meet $N_i(s)$ in four or five vertices each, so that they agree on these intersections. Where necessary, a table or a degree condition is added for a further neighbourhood. The remaining edges are the variables of a SAT formula. For \inp{p}, many placements that agree in part are combined into one formula. The solver is CaDiCaL 3.1.1 (see~\cite{Cad}). Its proofs are passed in binary LRAT form to a separate checking routine in the same process, which accepts only steps justified by unit propagation and requires the empty clause at the end. The proofs were not all stored; the formulas can be generated again and the check repeated.
+A run that reached its limit was not counted; the formula was then solved again with other settings or in another form. The last one, number 1606 of \inp{four}, was refuted in the third attempt, after $4\,784\,728$ conflicts, on 31 December 2026 at 23:31 JST.
+For \inp{five}, \inp{four} and \inp{p} together the solver ran for about $5.8\cdot10^5$ CPU seconds, unsuccessful runs included.
+
+\paragraph{Rectangles (\inp{m15}, \inp{m16}, \inp{one}, \inp{two}, \inp{weighted}).}
+Tables are placed on the rows and the columns, and the entries are searched one whole row or column at a time. If a colour is high at a vertex $y$, the known part of the neighbourhood of $y$ in that colour must embed in a table on $16$ vertices. The programs test this necessary condition for certain single vertices, pairs and larger sets. Where the degree is only known to be at least $14$, up to $14$ known neighbours are compared with the tables on $14$ vertices instead.
+These searches record node counts but do not produce proofs that can be checked separately, so the second computation matters most here.
+
+\paragraph{Second computation.}
+The second set of programs was written separately from the first and by a different AI system. It shares with the first the division into the ten statements of Section~\ref{sec:red}, and both use CaDiCaL. It is therefore a check of the programs and of their output, not a second proof.
+\begin{itemize}
+\item For \inp{m15} and \inp{m16} all four pairs were searched with a separately written program.
+\item For \inp{nm} and \inp{x} separate formulas were generated and refuted, with LRAT proofs accepted by the separately written checker. For \inp{nm} some conditions of the main computation were not used, so $1\,596$ cases were enough; for \inp{x} there were $4\,322$.
+\item For \inp{one} all $1\,302$ pairs were searched, without the reduction to $664$ by exchanging two colours.
+\item For \inp{p} the $115\,129$ placements of its own enumeration were combined into $19\,863$ formulas. (The main computation has $115\,905$ because it keeps all representatives when several are equally good in its reduction by symmetry.) All were found unsatisfiable. Here the answers of the solver were used without checking proofs.
+\item For \inp{five} the list of cases was enumerated and the formulas were written by the second set of programs. All $6\,558$ formulas were refuted, with LRAT proofs accepted by the same checker. It is assumed that $d_k(r)\le15$, which is all that the proof of Proposition~\ref{prop:cross} needs.
+\item For \inp{four} the same method was used. All $16\,680$ formulas were refuted, with LRAT proofs accepted by the same checker.
+\item For \inp{two} all $664$ pairs were searched ($30\,575\,584\,878$ nodes). In $538$ of them a weaker problem was solved, allowing up to seven exceptional rows.
+\item For \inp{weighted} a weaker problem is solved, without using that some row has large weight. All $664$ pairs were searched ($42\,094\,458\,241$ nodes).
+\end{itemize}
+
+\paragraph{What is checked by Lean.}
+Lean's kernel checks Theorem~\ref{thm:red}, that the lists of tables on $14$, $15$ and $16$ vertices are complete, and that the lists of instances counted in Table~\ref{tab:inputs} are complete for all ten inputs.
+For the SAT inputs, compiled Lean programs also compared every one of the $36\,013$ formulas with the instances it is meant to cover, and generated its clauses again; all $2\,585\,603\,775$ clauses agreed. For \inp{nm} and for a few formulas of \inp{p} and \inp{four}, including number 1606, the proofs were generated again and accepted by a checker compiled from Lean as well.
+Running a compiled program is not a proof in the kernel, and the absence of solutions in the individual instances is not checked by the kernel.
+Theorem~\ref{thm:main} is therefore computer-assisted and is not a theorem of Lean.
+
+\section{A bound checked entirely by Lean}\label{sec:pure}
+Theorem~\ref{thm:main} rests on about $2\cdot10^{12}$ bytes of proofs that no proof assistant has checked as a whole, and on exhaustive searches with about $4.8\cdot10^{10}$ nodes that leave no proof. For the weaker bound $60$ this is not so.
+\begin{theorem}\label{thm:pure}
+$\Rfour\le60$.
+\end{theorem}
+This is the bound of~\cite{Tat}. There the reduction is formalised, and the final theorem of the formalisation takes the unsatisfiability of the formulas as a hypothesis. Theorem~\ref{thm:pure} has no such hypothesis: the statement (\texttt{Schur.upper60}) and all finite checks used for it are verified by the Lean kernel. The files need only the standard library, and the axioms are again the three standard ones. The ten finite statements of Section~\ref{sec:red} are not used, and the argument differs from that of~\cite{Tat} and from that of Section~\ref{sec:red}. All $927$ files were rebuilt from the archive in an empty directory with Lean~4.37.1, without errors, in about eight hours of processor time.
+
+\begin{proof}[Outline of the proof]
+Suppose $K_{60}$ has a good four-colouring. The degrees at a vertex add up to $59>16+3\cdot14$, so each vertex has at least two high colours. Three facts are proved with the help of finite checks in the kernel; the main ones are divided into $88$ files for (1), $333$ for (2) and $66$ for (3).
+\begin{enumerate}
+\item[(1)] Some vertex has degree $16$ in some colour.
+\item[(2)] Let $d_j(z)=16$. Choose for each vertex of $N_j(z)$ a high colour other than $j$. Then the same colour $i$ is chosen at all $16$ vertices. Hence exactly $i$, and possibly $j$, are high on $N_j(z)$.
+\item[(3)] In this situation every $r\in N_j(z)$ has a neighbour in colour $i$ at which $j$ is low.
+\end{enumerate}
+Let $d_j(z)=16$ and $r\in N_j(z)$, with $i$ as in (2). Suppose $d_i(r)=16$. By (2), applied to $N_i(r)$, a single colour other than $i$ is high on $N_i(r)$. Some vertex lies in both $N_j(z)$ and $N_i(r)$; it has a second high colour, which by (2) for $N_j(z)$ is $j$. So $j$ is high on all of $N_i(r)$, contradicting (3). Hence $d_i(r)=15$, and $d_j(r)\ge59-15-2\cdot14=16$. We have shown: if $d_j(z)=16$, then $d_j=16$ on all of $N_j(z)$.
+
+By (1) there are such $z$ and $j$. By (3) there is a vertex $y$ with $d_j(y)\le14$, and $y\notin N_j(z)$. Some $a\in N_j(z)$ is joined to $y$ in colour $j$, since otherwise $N_j(z)\cup\{y\}$ would carry a good three-colouring on $17$ vertices. Now $d_j(a)=16$ and $y\in N_j(a)$, so $d_j(y)=16$, a contradiction.
+\end{proof}
+
+A SAT solver was used only to find refutations of small problems. These were translated into elementary steps, each of which the kernel checks. With the recursion of the next section, also checked in Lean, Theorem~\ref{thm:pure} gives $S(7)\le12\,433$ (\texttt{Schur.schurFrom60}) without any computation outside the kernel. We do not know of a published proof of $\Rfour\le60$, or of the earlier bound $62$, that is checked entirely by a proof assistant.
+
+\section{Consequences for more colours and Schur numbers}\label{sec:cons}
+Let $M_k$ be the largest number of vertices of a good $k$-colouring. Then $M_k\le 1+kM_{k-1}$. If $k$ is even and $M_{k-1}\leq M$ with $M$ odd, equality $M_k=1+kM$ is impossible: every vertex would have degree $M$ in every colour, and a graph
+with an odd number of vertices cannot be regular of odd degree.
+\begin{proof}[Proof of Corollary~\ref{cor:schur}]
+By Theorem~\ref{thm:main}, $M_4\le58$. Hence $M_5\le 1+5\cdot58=291$. By the parity remark, $M_6\le 6\cdot291=1\,746$, and $M_7\le1+7\cdot1\,746=12\,223$. The bounds for the Ramsey numbers are larger by one.
+Given a division of $\{1,\dots,N\}$ as in the definition of $S(7)$, colour the edge $xy$ of the complete graph on $\{0,\dots,N\}$ by the class of $|x-y|$. This is a good colouring, so $N+1\le12\,223$.
+\end{proof}
+This argument is also checked in Lean, with $M_4\le58$ as a hypothesis.
+
+\section*{Data and code}
+The programs, the Lean files for Theorem~\ref{thm:red}, the ledgers with one line per instance and instructions for repeating the computations are archived at \url{https://doi.org/10.5281/zenodo.25857729}. The archive also contains the complete Lean proof of Theorem~\ref{thm:pure}, a file of $1\,169\,145\,706$ bytes with SHA-256 value
+\begin{center}\footnotesize\texttt{ec5e65f7a1ec0f73a2c9dc3d7465d38a66dbe90b72846b498c8c6044247ffa55}.\end{center}
+{\sloppy The programs and ledgers are also available at \url{https://github.com/meeqinc/ramsey-3333-59}. The LRAT proofs, about $2\cdot10^{12}$ bytes, are not included; the programs generate them again.\par}
+
+\section*{Use of AI and verification of the proof}
+This work was carried out under the direction of the author, with AI systems doing most of the mathematical, programming and writing work. The systems used were OpenAI Codex (GPT-6.3 Astra) and Anthropic's Claude (mainly Fable 5.2 and Opus 5.6).
+
+Lean's kernel has checked Theorem~\ref{thm:red}, that is, the step from the ten finite statements to the main theorem, and Theorem~\ref{thm:pure}. The computations behind the ten statements were checked as described in Section~\ref{sec:comp}.
+The proof has not yet been reviewed by an independent mathematician, and the author, who is not a mathematician, has relied on these checks rather than on a line-by-line verification. Comments and corrections are welcome.
+
+\begin{thebibliography}{99}\small
+\bibitem{Cad} F.~Pollitt, M.~Fleury, K.~Fazekas, N.~Froleyks, A.~Schidler, D.~Schreiber and A.~Biere, CaDiCaL 3.0 (tool paper), \emph{SAT 2026}, LIPIcs 377, 40:1--40:14, 2026.
+\bibitem{Chu} F.~R.~K. Chung, On the Ramsey numbers $N(3,3,\dots,3;2)$, \emph{Discrete Math.} 5 (1973), 317--321.
+\bibitem{FKR} S.~E. Fettes, R.~L. Kramer and S.~P. Radziszowski, An upper bound of 62 on the classical Ramsey number $R(3,3,3,3)$, \emph{Ars Combin.} 72 (2004), 41--63.
+\bibitem{GG} R.~E. Greenwood and A.~M. Gleason, Combinatorial relations and chromatic graphs, \emph{Canad. J. Math.} 7 (1955), 1--7.
+\bibitem{Hei} K.~Heinrich, Proper colourings of $K_{15}$, \emph{J. Austral. Math. Soc. Ser. A} 24 (1977), 465--495.
+\bibitem{KS} J.~G. Kalbfleisch and R.~G. Stanton, On the maximal triangle-free edge-chromatic graphs in three colors, \emph{J. Combin. Theory} 5 (1968), 9--20.
+\bibitem{PR} K.~Piwakowski and S.~P. Radziszowski, $30\le R(3,3,4)\le31$, \emph{J. Combin. Math. Combin. Comput.} 27 (1998), 135--141.
+\bibitem{Rad} S.~P. Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.18, 2026.
+\bibitem{Slides} S.~P. Radziszowski, lecture slides on $R(3,3,3,3)$, Rochester Institute of Technology, \url{https://www.cs.rit.edu/~spr/COURSES/CCOMP/r3333.pdf}, accessed 31 December 2026.
+\bibitem{Tat} M.~Tatarevic, An upper bound of 60 for the Ramsey number $R(3,3,3,3)$, arXiv:2610.36648v2, 2026.
+\bibitem{K58} The r3333-58 project, working draft of 25 November 2026, \url{https://github.com/jiji7879/r3333-58} (\texttt{paper/main.tex}, commit \texttt{6ed6a79}), accessed 1 January 2027.
+\end{thebibliography}
+\end{document}
