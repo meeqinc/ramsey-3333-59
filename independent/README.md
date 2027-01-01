@@ -9,7 +9,7 @@ Names of inputs (`m15`, ..., `weighted`) are those of the paper. `U` and `T` are
 | m15, m16 | `rectangles/rect16.cpp` | 4 + 4 pairs | exhaustive search |
 | one | `one/step1.cpp`, `one/step2.cpp` | 1,302 pairs | exhaustive search in three steps, see below |
 | two | `two/csp13.cpp` | 664 pairs | exhaustive search; in 538 pairs up to seven exceptional rows are allowed, which is a weaker problem |
-| weighted | `weighted/beta13.cpp` | 664 pairs | exhaustive search of a weaker problem, without using that some row has large weight |
+| weighted | `weighted/beta13.cpp` | 664 pairs (exchanging two colours reduces the 651 tables on 14 vertices to 332; with `U` and `T` this gives 664) | exhaustive search of a weaker problem, without using that some row has large weight |
 | nm | `sat/e3_run.py` | 1,596 formulas | LRAT proofs checked by `sat/f1_lratcheck.cpp` |
 | x | `sat/e3_run.py` | 4,322 formulas | as above |
 | five | `sat/j5_full.py` | 6,558 formulas | as above |
@@ -32,7 +32,7 @@ Needed: macOS or Linux, a C++17 compiler, Python 3, and CaDiCaL 3.1.1 (`cadical`
     sh run.sh four 74                # one instance; "sh run.sh" lists the forms
     LIMIT=36000 sh run.sh weighted T 165
 
-To repeat an input completely, call `run.sh` for all its instances. Most take seconds to minutes, those of `weighted` 5 minutes to 2 hours or more on an Apple M-series core. Text proofs of single formulas can exceed 10 GB of temporary disk space.
+To repeat an input completely, call `run.sh` for all its instances. Most take seconds to minutes, those of `weighted` from 11 seconds to 7.4 hours, and about 320 processor hours in total. Text proofs of single formulas can exceed 10 GB of temporary disk space.
 
 ## Ledgers
 
