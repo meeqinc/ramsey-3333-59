@@ -1,0 +1,20 @@
+$ lean Registry60.lean
+'Schur.registryRamsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.registrySchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean Check60.lean
+'ramsey60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'schur12433' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean LaceFinal.lean
+'Schur.Lace.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.Lace.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.boundAt60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.upper60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.schurFrom60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.Lace.rigid {E : Schur.Edges} {V P A : List Nat} {j x y : Nat} (g : Schur.Good E V P) (four : P.length = 4)
+  (jp : j ∈ P) (s : A ⊆ V) (sub : Schur.Good E A (P.erase j)) (n : A.length = 16) (h : Nat → Nat)
+  (ok : ∀ (x : Nat), x ∈ A → h x ∈ P.erase j ∧ 15 ≤ Schur.deg E V (h x) x) (xa : x ∈ A) (ya : y ∈ A) : h x = h y
+Schur.boundAt60 : Schur.Bound 4 59
+Schur.upper60 (c : Fin 60 → Fin 60 → Fin 4) : ∃ a b d, a < b ∧ b < d ∧ c a b = c a d ∧ c a b = c b d
+Schur.schurFrom60 {c : Nat → Nat} {N : Nat} (ok : Schur.Valid c 7 N) : N ≤ 12433
