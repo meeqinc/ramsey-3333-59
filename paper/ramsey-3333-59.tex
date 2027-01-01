@@ -412,7 +412,7 @@ Let $d_j(z)=16$ and $r\in N_j(z)$, with $i$ as in (2). Suppose $d_i(r)=16$. By (
 By (1) there are such $z$ and $j$. By (3) there is a vertex $y$ with $d_j(y)\le14$, and $y\notin N_j(z)$. Some $a\in N_j(z)$ is joined to $y$ in colour $j$, since otherwise $N_j(z)\cup\{y\}$ would carry a good three-colouring on $17$ vertices. Now $d_j(a)=16$ and $y\in N_j(a)$, so $d_j(y)=16$, a contradiction.
 \end{proof}
 
-A SAT solver was used only to find refutations of small problems. These were translated into elementary steps, each of which the kernel checks. With the recursion of the next section, also checked in Lean, Theorem~\ref{thm:pure} gives $S(7)\le12\,433$ (\texttt{Schur.schurFrom60}) without any computation outside the kernel. We do not know of a published proof of $\Rfour\le60$, or of the earlier bound $62$, that is checked entirely by a proof assistant.
+A SAT solver was used only to find refutations of small problems. These were translated into elementary steps, each of which the kernel checks. With the recursion of the next section, also checked in Lean, Theorem~\ref{thm:pure} gives $S(7)\le12\,433$ (\texttt{Schur.schurFrom60}) without any computation outside the kernel. The earlier bound $62$ was proved completely in Lean by McKenna~\cite{McK}, in a version published on 31 December 2026. We do not know of a published proof of $\Rfour\le61$ or $\Rfour\le60$ that is checked entirely by a proof assistant.
 
 \section{Consequences for more colours and Schur numbers}\label{sec:cons}
 Let $M_k$ be the largest number of vertices of a good $k$-colouring. Then $M_k\le 1+kM_{k-1}$. If $k$ is even and $M_{k-1}\leq M$ with $M$ odd, equality $M_k=1+kM$ is impossible: every vertex would have degree $M$ in every colour, and a graph
@@ -447,6 +447,7 @@ Section~\ref{sec:comp} gives the details, including what the two computations ha
 \bibitem{GG} R.~E. Greenwood and A.~M. Gleason, Combinatorial relations and chromatic graphs, \emph{Canad. J. Math.} 7 (1955), 1--7.
 \bibitem{Hei} K.~Heinrich, Proper colourings of $K_{15}$, \emph{J. Austral. Math. Soc. Ser. A} 24 (1977), 465--495.
 \bibitem{KS} J.~G. Kalbfleisch and R.~G. Stanton, On the maximal triangle-free edge-chromatic graphs in three colors, \emph{J. Combin. Theory} 5 (1968), 9--20.
+\bibitem{McK} A.~McKenna, Schur numbers research, Lean files, \url{https://github.com/mysticflounder/schur-numbers-research} (\texttt{lean-bounds}, commit \texttt{b79e2a8}), 31 December 2026.
 \bibitem{PR} K.~Piwakowski and S.~P. Radziszowski, $30\le R(3,3,4)\le31$, \emph{J. Combin. Math. Combin. Comput.} 27 (1998), 135--141.
 \bibitem{Rad} S.~P. Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1.18, 2026.
 \bibitem{Slides} S.~P. Radziszowski, lecture slides on $R(3,3,3,3)$, Rochester Institute of Technology, \url{https://www.cs.rit.edu/~spr/COURSES/CCOMP/r3333.pdf}, accessed 31 December 2026.
