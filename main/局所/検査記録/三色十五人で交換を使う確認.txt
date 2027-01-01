@@ -1,0 +1,13 @@
+0 012131212 treePairD73 3938 {'force': 450, 'twin': 10, 'old': 140}
+2 012230113 treePairD63 3115 {'force': 387, 'twin': 9, 'old': 103}
+6 021230104 treePairD73 8242 {'force': 875, 'twin': 23, 'old': 301}
+9 022131202 treePairD73 4125 {'force': 481, 'twin': 7, 'old': 154}
+10 022230103 treePairD71 3185 {'force': 352, 'twin': 9, 'old': 113}
+11 022230202 treePairD73 6179 {'force': 979, 'twin': 10, 'old': 195}
+1 from 6 0x98765edcba24310 true
+3 from 10 0x9872edc4365ba01 true
+4 from 9 0xed43c9872ba6501 false
+5 from 2 0x87695edcba32410 true
+7 from 10 0xedc498732ba6501 false
+8 from 10 0x9876edcba325410 true
+total {'force': 3524, 'twin': 68, 'old': 1006} 30560

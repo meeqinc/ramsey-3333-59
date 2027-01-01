@@ -1,0 +1,7 @@
+remaining 0 first []
+PASS coverage and inputs 4 16680 [('n59', 874), ('stable9', 15133), ('star9w0', 654), ('star9w1', 19)] bytes 1201133533175 additions 7021971156
+PASS family 4 selected 16680 modes [('n59', 874), ('stable9', 15133), ('star9w0', 654), ('star9w1', 19)]
+PASS stream counts 1201133533175 7021971156
+snapshot 1231午後2331.zip b6eb6a93eb060011e230c18210e503486be4551f9b00990a8a2459e791327ba1
+selected 59平らな十五の四人と五人.tsv d1e9e109e8f744d96d97e17933f6b9102d34d9fe07d387d3f85abb05655d628d
+saved 59平らな十五の四人と五人.tsv

@@ -1,0 +1,1 @@
+PASS 4 selected 16680 inputs 1183429657 clauses 3410263778 literals [(('4', 'n59'), 874), (('4', 'stable9'), 15133), (('4', 'star9w0'), 654), (('4', 'star9w1'), 19)] sha256 9c2b41a869b0ec460b54229cdc1bbf8e13a0d869ed7e77daa553b082c18ed53f

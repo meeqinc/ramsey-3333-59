@@ -1,0 +1,23 @@
+Schur.replyChecks (x : Schur.Join.Source.CheckedMarked 15) (f : Schur.Join.Source.CheckedFive) (H : Schur.F59) : H.Reply
+'Schur.replyChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.threeChecks60 (m : Schur.Join.Rect.Half.Check 16) (x : Schur.Join.Source.CheckedMarked 15)
+  (f : Schur.Join.Source.CheckedFive) : Schur.Bound 4 59
+'Schur.threeChecks60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.finiteThree60 (m : Schur.Join.Rect.Half.Check 16) (x : Schur.Join.Source.CheckedMarked 15)
+  (f : Schur.Join.Source.CheckedFive) (χ : Fin 60 → Fin 60 → Fin 4) :
+  ∃ a b d, a < b ∧ b < d ∧ χ a b = χ a d ∧ χ a b = χ b d
+'Schur.finiteThree60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.ramsey60FromRecords (m : Schur.Join.Rect.Half.Check 16) {items : List Schur.Join.Source.Ledger.Item}
+  (sat : Schur.Join.Source.Ledger.verify items Schur.smaller60 = true) (χ : Fin 60 → Fin 60 → Fin 4) :
+  ∃ a b d, a < b ∧ b < d ∧ χ a b = χ a d ∧ χ a b = χ b d
+'Schur.ramsey60FromRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.schurThree60 (m : Schur.Join.Rect.Half.Check 16) (x : Schur.Join.Source.CheckedMarked 15)
+  (f : Schur.Join.Source.CheckedFive) {w : Nat → Nat} {N : Nat} (ok : Schur.Valid w 7 N) : N ≤ 12433
+'Schur.schurThree60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.upperOfThreeLocal (m : Schur.MixedSideForbidden 16) (x : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (f : ∀ (G : Schur.F59), ¬G.FiveFlat) (χ : Fin 60 → Fin 60 → Fin 4) :
+  ∃ a b d, a < b ∧ b < d ∧ χ a b = χ a d ∧ χ a b = χ b d
+'Schur.upperOfThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.schurOfThreeLocal (m : Schur.MixedSideForbidden 16) (x : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (f : ∀ (G : Schur.F59), ¬G.FiveFlat) {w : Nat → Nat} {N : Nat} (ok : Schur.Valid w 7 N) : N ≤ 12433
+'Schur.schurOfThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]

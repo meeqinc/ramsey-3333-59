@@ -1,0 +1,7 @@
+Lean output sha256 dd6fe71d64ff995faffab0d2f1757de49bec0e4ab5d8d4364a2ae0322b789c90
+PASS 5 bijection 6558 roots 10 map sha256 3dc54215b18f2b1f0cc17d6f987c714274a18bade3770f9a6a99e198ff992b8a
+PASS coverage and inputs 5 6558 [('cutsortthird', 514), ('n59', 6009), ('stable9cut', 35)] bytes 202570691950 additions 1614707173
+PASS actual input labels match Lean representatives 5 6558
+PASS 4 bijection 16680 roots 16 map sha256 cec4f438dc3ac7247c043992ce2d6930a81e946dbfadeef4513ce7b816255131
+PASS coverage and inputs 4 16680 [('n59', 874), ('stable9', 15133), ('star9w0', 654), ('star9w1', 19)] bytes 1201133533175 additions 7021971156
+PASS actual input labels match Lean representatives 4 16680

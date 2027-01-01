@@ -1,0 +1,367 @@
+T 33701 words 208 root placements
+T 33701 words 6297 labels allowed 48101211 48101211 36132891 rows 33597 33597 23486 t 8.648
+size 33701 aut 2 reps 17029 average 5534.94 5534.94 325.99 325.99 257.88 325.99 325.99 t 13.828
+type 0 sizes 4076 2168 121
+type 1 sizes 9760 6820 476
+type 2 sizes 9760 6820 476
+type 3 sizes 3533 2275 183
+type 4 sizes 4076 2168 121
+type 5 sizes 40100 69960 25450
+type 6 sizes 6914 4597 305
+type 7 sizes 3882 1859 40
+type 8 sizes 4572 2693 159
+type 9 sizes 4548 2876 263
+type 10 sizes 9022 7012 716
+type 11 sizes 3021 1557 47
+type 12 sizes 6914 4597 305
+type 13 sizes 3882 1859 40
+type 14 sizes 7341 5199 354
+type 15 sizes 10927 11479 2230
+type 16 sizes 4548 2876 263
+type 17 sizes 12325 12295 1877
+type 18 sizes 9022 7012 716
+type 19 sizes 4572 2693 159
+type 20 sizes 2113 1097 63
+type 21 sizes 5362 4234 479
+type 22 sizes 5362 4234 479
+type 23 sizes 5213 4140 560
+type 24 sizes 10927 11479 2230
+type 25 sizes 7341 5199 354
+type 26 sizes 2764 1733 115
+type 27 sizes 5160 3536 344
+type 28 sizes 5213 4140 560
+type 29 sizes 6641 4489 378
+type 30 sizes 2113 1097 63
+type 31 sizes 2764 1733 115
+type 32 sizes 3533 2275 183
+type 33 sizes 6641 4489 378
+type 34 sizes 12325 12295 1877
+type 35 sizes 3851 2376 158
+type 36 sizes 3021 1557 47
+type 37 sizes 3851 2376 158
+type 38 sizes 5160 3536 344
+types of 5 ones 39
+at 2 500000 leaves 0 cpu 17.974
+at 3 1000000 leaves 0 cpu 20.562
+at 3 1500000 leaves 0 cpu 23.073
+at 3 2000000 leaves 0 cpu 25.721
+at 3 2500000 leaves 0 cpu 28.334
+at 3 3000000 leaves 0 cpu 30.924
+at 3 3500000 leaves 0 cpu 33.461
+at 3 4000000 leaves 0 cpu 35.994
+at 6 4500000 leaves 0 cpu 38.591
+at 2 5000000 leaves 0 cpu 41.200
+at 3 5500000 leaves 0 cpu 43.681
+at 3 6000000 leaves 0 cpu 46.294
+at 3 6500000 leaves 0 cpu 48.954
+at 4 7000000 leaves 0 cpu 51.550
+at 5 7500000 leaves 0 cpu 54.032
+at 3 8000000 leaves 0 cpu 56.507
+at 3 8500000 leaves 0 cpu 59.020
+at 3 9000000 leaves 0 cpu 61.515
+at 3 9500000 leaves 0 cpu 63.920
+at 3 10000000 leaves 0 cpu 66.172
+at 3 10500000 leaves 0 cpu 68.566
+at 3 11000000 leaves 0 cpu 70.946
+at 3 11500000 leaves 0 cpu 73.398
+at 3 12000000 leaves 0 cpu 75.934
+at 3 12500000 leaves 0 cpu 78.321
+at 3 13000000 leaves 0 cpu 81.280
+at 3 13500000 leaves 0 cpu 83.850
+at 2 14000000 leaves 0 cpu 86.393
+at 4 14500000 leaves 0 cpu 89.025
+at 3 15000000 leaves 0 cpu 91.526
+at 6 15500000 leaves 0 cpu 94.089
+at 3 16000000 leaves 0 cpu 96.840
+at 3 16500000 leaves 0 cpu 99.335
+at 2 17000000 leaves 0 cpu 101.821
+at 3 17500000 leaves 0 cpu 104.379
+at 3 18000000 leaves 0 cpu 107.004
+at 3 18500000 leaves 0 cpu 109.584
+at 3 19000000 leaves 0 cpu 112.238
+at 3 19500000 leaves 0 cpu 114.690
+at 3 20000000 leaves 0 cpu 117.267
+at 3 20500000 leaves 0 cpu 119.824
+at 4 21000000 leaves 0 cpu 122.481
+at 3 21500000 leaves 0 cpu 125.198
+at 3 22000000 leaves 0 cpu 127.711
+at 3 22500000 leaves 0 cpu 130.323
+at 6 23000000 leaves 0 cpu 132.940
+at 3 23500000 leaves 0 cpu 135.504
+at 3 24000000 leaves 0 cpu 137.999
+at 3 24500000 leaves 0 cpu 140.523
+at 3 25000000 leaves 0 cpu 142.944
+at 3 25500000 leaves 0 cpu 145.635
+at 3 26000000 leaves 0 cpu 148.117
+at 3 26500000 leaves 0 cpu 150.576
+at 3 27000000 leaves 0 cpu 152.981
+at 3 27500000 leaves 0 cpu 155.490
+at 5 28000000 leaves 0 cpu 158.056
+at 3 28500000 leaves 0 cpu 160.575
+at 3 29000000 leaves 0 cpu 163.207
+at 3 29500000 leaves 0 cpu 165.983
+at 3 30000000 leaves 0 cpu 168.656
+at 3 30500000 leaves 0 cpu 171.286
+at 3 31000000 leaves 0 cpu 173.941
+at 4 31500000 leaves 0 cpu 176.473
+at 2 32000000 leaves 0 cpu 179.147
+at 3 32500000 leaves 0 cpu 181.866
+at 4 33000000 leaves 0 cpu 184.559
+at 3 33500000 leaves 0 cpu 187.220
+at 3 34000000 leaves 0 cpu 189.780
+at 4 34500000 leaves 0 cpu 192.422
+at 4 35000000 leaves 0 cpu 194.975
+at 2 35500000 leaves 0 cpu 197.574
+at 4 36000000 leaves 0 cpu 200.099
+at 3 36500000 leaves 0 cpu 202.652
+at 3 37000000 leaves 0 cpu 205.185
+at 6 37500000 leaves 0 cpu 208.011
+at 3 38000000 leaves 0 cpu 210.775
+at 3 38500000 leaves 0 cpu 213.357
+at 3 39000000 leaves 0 cpu 215.998
+at 3 39500000 leaves 0 cpu 218.776
+at 3 40000000 leaves 0 cpu 221.457
+at 3 40500000 leaves 0 cpu 224.041
+at 3 41000000 leaves 0 cpu 226.516
+at 3 41500000 leaves 0 cpu 228.991
+at 6 42000000 leaves 0 cpu 231.817
+at 3 42500000 leaves 0 cpu 234.559
+at 3 43000000 leaves 0 cpu 237.197
+at 3 43500000 leaves 0 cpu 239.952
+at 3 44000000 leaves 0 cpu 242.546
+at 3 44500000 leaves 0 cpu 245.188
+at 3 45000000 leaves 0 cpu 247.702
+at 3 45500000 leaves 0 cpu 250.423
+at 3 46000000 leaves 0 cpu 253.007
+at 3 46500000 leaves 0 cpu 255.414
+at 6 47000000 leaves 0 cpu 258.019
+at 3 47500000 leaves 0 cpu 260.676
+at 3 48000000 leaves 0 cpu 263.242
+at 3 48500000 leaves 0 cpu 265.913
+at 3 49000000 leaves 0 cpu 268.562
+at 3 49500000 leaves 0 cpu 271.244
+at 6 50000000 leaves 0 cpu 273.941
+at 6 50500000 leaves 0 cpu 276.633
+at 3 51000000 leaves 0 cpu 279.430
+at 3 51500000 leaves 0 cpu 282.072
+at 4 52000000 leaves 0 cpu 284.676
+at 3 52500000 leaves 0 cpu 287.254
+at 3 53000000 leaves 0 cpu 289.933
+at 3 53500000 leaves 0 cpu 292.610
+at 3 54000000 leaves 0 cpu 295.271
+at 3 54500000 leaves 0 cpu 297.873
+at 3 55000000 leaves 0 cpu 300.404
+at 3 55500000 leaves 0 cpu 303.063
+at 2 56000000 leaves 0 cpu 306.216
+at 3 56500000 leaves 0 cpu 308.855
+at 3 57000000 leaves 0 cpu 311.442
+at 3 57500000 leaves 0 cpu 314.168
+at 3 58000000 leaves 0 cpu 316.953
+at 3 58500000 leaves 0 cpu 319.530
+at 2 59000000 leaves 0 cpu 322.107
+at 3 59500000 leaves 0 cpu 324.806
+at 3 60000000 leaves 0 cpu 327.416
+at 3 60500000 leaves 0 cpu 329.837
+at 3 61000000 leaves 0 cpu 332.362
+at 5 61500000 leaves 0 cpu 334.867
+at 4 62000000 leaves 0 cpu 337.520
+at 3 62500000 leaves 0 cpu 340.014
+at 6 63000000 leaves 0 cpu 342.699
+at 3 63500000 leaves 0 cpu 345.370
+at 3 64000000 leaves 0 cpu 348.057
+at 3 64500000 leaves 0 cpu 350.644
+at 3 65000000 leaves 0 cpu 353.211
+at 3 65500000 leaves 0 cpu 355.774
+at 4 66000000 leaves 0 cpu 358.281
+at 3 66500000 leaves 0 cpu 360.858
+at 3 67000000 leaves 0 cpu 363.392
+at 4 67500000 leaves 0 cpu 365.983
+at 3 68000000 leaves 0 cpu 368.577
+at 3 68500000 leaves 0 cpu 371.259
+at 4 69000000 leaves 0 cpu 373.850
+at 3 69500000 leaves 0 cpu 376.500
+at 3 70000000 leaves 0 cpu 379.215
+at 4 70500000 leaves 0 cpu 381.714
+at 3 71000000 leaves 0 cpu 384.378
+at 3 71500000 leaves 0 cpu 387.081
+at 3 72000000 leaves 0 cpu 389.748
+at 3 72500000 leaves 0 cpu 392.413
+at 6 73000000 leaves 0 cpu 395.107
+U T NO 73126817 0 380.514 1 11882 4363561 55953109 5965872 2710869 4105972 15436 115 0 0 0 0 0 0 0
+at 3 500000 leaves 0 cpu 399.311
+at 3 1000000 leaves 0 cpu 403.241
+at 3 1500000 leaves 0 cpu 405.812
+at 3 2000000 leaves 0 cpu 408.429
+at 6 2500000 leaves 0 cpu 411.499
+at 3 3000000 leaves 0 cpu 416.786
+at 3 3500000 leaves 0 cpu 422.360
+at 3 4000000 leaves 0 cpu 426.520
+at 4 4500000 leaves 0 cpu 429.704
+at 3 5000000 leaves 0 cpu 432.634
+at 3 5500000 leaves 0 cpu 437.791
+at 3 6000000 leaves 0 cpu 440.825
+at 6 6500000 leaves 0 cpu 444.354
+at 3 7000000 leaves 0 cpu 449.410
+at 8 7500000 leaves 0 cpu 453.567
+at 8 8000000 leaves 0 cpu 458.877
+at 6 8500000 leaves 0 cpu 463.996
+at 3 9000000 leaves 0 cpu 468.606
+at 3 9500000 leaves 0 cpu 472.128
+at 3 10000000 leaves 0 cpu 474.805
+at 4 10500000 leaves 0 cpu 478.371
+at 3 11000000 leaves 0 cpu 483.650
+at 3 11500000 leaves 0 cpu 486.083
+at 3 12000000 leaves 0 cpu 488.948
+at 3 12500000 leaves 0 cpu 491.404
+at 3 13000000 leaves 0 cpu 493.808
+at 3 13500000 leaves 0 cpu 496.272
+at 3 14000000 leaves 0 cpu 500.201
+at 3 14500000 leaves 0 cpu 502.614
+at 6 15000000 leaves 0 cpu 508.954
+at 3 15500000 leaves 0 cpu 517.720
+at 3 16000000 leaves 0 cpu 520.247
+at 6 16500000 leaves 0 cpu 522.826
+at 3 17000000 leaves 0 cpu 525.651
+at 3 17500000 leaves 0 cpu 528.238
+at 3 18000000 leaves 0 cpu 531.124
+at 4 18500000 leaves 0 cpu 537.241
+at 2 19000000 leaves 0 cpu 543.759
+at 3 19500000 leaves 0 cpu 546.357
+at 3 20000000 leaves 0 cpu 548.931
+at 2 20500000 leaves 0 cpu 551.542
+at 4 21000000 leaves 0 cpu 554.068
+at 3 21500000 leaves 0 cpu 556.657
+at 3 22000000 leaves 0 cpu 559.269
+at 3 22500000 leaves 0 cpu 562.775
+at 3 23000000 leaves 0 cpu 565.262
+at 6 23500000 leaves 0 cpu 568.102
+at 3 24000000 leaves 0 cpu 572.706
+at 3 24500000 leaves 0 cpu 575.883
+at 3 25000000 leaves 0 cpu 579.754
+at 3 25500000 leaves 0 cpu 582.331
+at 6 26000000 leaves 0 cpu 586.165
+at 3 26500000 leaves 0 cpu 589.580
+at 3 27000000 leaves 0 cpu 595.650
+at 3 27500000 leaves 0 cpu 598.561
+at 3 28000000 leaves 0 cpu 601.463
+at 3 28500000 leaves 0 cpu 606.255
+at 5 29000000 leaves 0 cpu 612.732
+at 3 29500000 leaves 0 cpu 617.598
+at 6 30000000 leaves 0 cpu 622.751
+at 3 30500000 leaves 0 cpu 626.004
+at 3 31000000 leaves 0 cpu 628.429
+at 3 31500000 leaves 0 cpu 630.772
+at 3 32000000 leaves 0 cpu 633.287
+at 3 32500000 leaves 0 cpu 635.885
+at 3 33000000 leaves 0 cpu 641.322
+at 3 33500000 leaves 0 cpu 644.370
+at 3 34000000 leaves 0 cpu 647.055
+at 3 34500000 leaves 0 cpu 649.660
+at 3 35000000 leaves 0 cpu 652.390
+at 3 35500000 leaves 0 cpu 654.962
+at 3 36000000 leaves 0 cpu 657.628
+at 3 36500000 leaves 0 cpu 661.842
+at 6 37000000 leaves 0 cpu 668.946
+at 3 37500000 leaves 0 cpu 675.681
+at 3 38000000 leaves 0 cpu 678.297
+at 3 38500000 leaves 0 cpu 680.958
+at 3 39000000 leaves 0 cpu 683.520
+at 3 39500000 leaves 0 cpu 686.141
+at 6 40000000 leaves 0 cpu 689.156
+at 3 40500000 leaves 0 cpu 694.954
+at 6 41000000 leaves 0 cpu 700.904
+at 4 41500000 leaves 0 cpu 705.765
+at 6 42000000 leaves 0 cpu 713.188
+at 3 42500000 leaves 0 cpu 716.615
+at 3 43000000 leaves 0 cpu 719.618
+at 3 43500000 leaves 0 cpu 724.836
+at 2 44000000 leaves 0 cpu 729.919
+at 6 44500000 leaves 0 cpu 732.571
+at 6 45000000 leaves 0 cpu 740.216
+at 3 45500000 leaves 0 cpu 747.082
+at 3 46000000 leaves 0 cpu 749.646
+at 3 46500000 leaves 0 cpu 752.897
+at 3 47000000 leaves 0 cpu 755.675
+at 3 47500000 leaves 0 cpu 758.384
+at 3 48000000 leaves 0 cpu 760.937
+at 3 48500000 leaves 0 cpu 763.534
+at 3 49000000 leaves 0 cpu 766.230
+at 4 49500000 leaves 0 cpu 769.254
+at 3 50000000 leaves 0 cpu 775.882
+at 3 50500000 leaves 0 cpu 780.398
+at 3 51000000 leaves 0 cpu 783.371
+at 3 51500000 leaves 0 cpu 786.151
+at 6 52000000 leaves 0 cpu 789.509
+at 3 52500000 leaves 0 cpu 792.386
+at 3 53000000 leaves 0 cpu 795.223
+at 6 53500000 leaves 0 cpu 799.015
+at 3 54000000 leaves 0 cpu 805.039
+at 3 54500000 leaves 0 cpu 807.784
+at 3 55000000 leaves 0 cpu 811.762
+at 6 55500000 leaves 0 cpu 815.073
+at 3 56000000 leaves 0 cpu 821.742
+at 3 56500000 leaves 0 cpu 824.368
+at 3 57000000 leaves 0 cpu 828.671
+at 4 57500000 leaves 0 cpu 834.164
+at 3 58000000 leaves 0 cpu 836.821
+at 3 58500000 leaves 0 cpu 839.466
+at 4 59000000 leaves 0 cpu 844.519
+at 6 59500000 leaves 0 cpu 851.096
+at 6 60000000 leaves 0 cpu 857.282
+at 6 60500000 leaves 0 cpu 863.730
+at 3 61000000 leaves 0 cpu 866.949
+at 3 61500000 leaves 0 cpu 869.537
+at 6 62000000 leaves 0 cpu 873.094
+at 6 62500000 leaves 0 cpu 877.907
+at 3 63000000 leaves 0 cpu 881.010
+at 4 63500000 leaves 0 cpu 883.662
+at 3 64000000 leaves 0 cpu 886.301
+at 3 64500000 leaves 0 cpu 888.810
+at 5 65000000 leaves 0 cpu 893.852
+at 3 65500000 leaves 0 cpu 898.434
+at 6 66000000 leaves 0 cpu 902.130
+at 3 66500000 leaves 0 cpu 908.541
+at 6 67000000 leaves 0 cpu 912.306
+at 8 67500000 leaves 0 cpu 918.910
+at 3 68000000 leaves 0 cpu 926.990
+at 6 68500000 leaves 0 cpu 931.341
+at 3 69000000 leaves 0 cpu 939.589
+at 4 69500000 leaves 0 cpu 945.641
+at 6 70000000 leaves 0 cpu 951.693
+at 3 70500000 leaves 0 cpu 955.243
+at 3 71000000 leaves 0 cpu 957.814
+at 3 71500000 leaves 0 cpu 960.515
+at 3 72000000 leaves 0 cpu 963.099
+at 3 72500000 leaves 0 cpu 965.547
+at 3 73000000 leaves 0 cpu 967.949
+at 5 73500000 leaves 0 cpu 972.754
+at 3 74000000 leaves 0 cpu 978.261
+at 2 74500000 leaves 0 cpu 981.857
+at 3 75000000 leaves 0 cpu 984.339
+at 3 75500000 leaves 0 cpu 989.976
+at 6 76000000 leaves 0 cpu 996.609
+at 3 76500000 leaves 0 cpu 999.639
+at 3 77000000 leaves 0 cpu 1002.221
+at 3 77500000 leaves 0 cpu 1004.794
+at 3 78000000 leaves 0 cpu 1007.269
+at 3 78500000 leaves 0 cpu 1009.774
+at 6 79000000 leaves 0 cpu 1014.516
+at 3 79500000 leaves 0 cpu 1020.137
+at 6 80000000 leaves 0 cpu 1024.655
+at 4 80500000 leaves 0 cpu 1030.687
+at 3 81000000 leaves 0 cpu 1035.228
+at 3 81500000 leaves 0 cpu 1037.732
+at 3 82000000 leaves 0 cpu 1040.290
+at 6 82500000 leaves 0 cpu 1044.614
+at 9 83000000 leaves 0 cpu 1049.363
+at 3 83500000 leaves 0 cpu 1052.545
+at 3 84000000 leaves 0 cpu 1056.651
+at 4 84500000 leaves 0 cpu 1060.103
+at 6 85000000 leaves 0 cpu 1066.721
+at 3 85500000 leaves 0 cpu 1072.756
+at 3 86000000 leaves 0 cpu 1076.111
+at 3 86500000 leaves 0 cpu 1078.768
+at 3 87000000 leaves 0 cpu 1081.548
+at 6 87500000 leaves 0 cpu 1084.958
+at 6 88000000 leaves 0 cpu 1092.390
+T T NO 88140590 0 698.288 1 11882 4363273 57406976 5661100 3141101 16679637 338121 323587 178540 33800 2568 4 0 0 0

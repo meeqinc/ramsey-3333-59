@@ -1,0 +1,9 @@
+Lean output sha256 2c0a7e1dbc22dfb82c091f2b4764e866d5646240b2ad585bac20cab4a8d5b689
+PASS all ordered pairs of 5 frame charts and 651 named Y charts
+PASS bijection 115905 by frame [(0, 4757), (1, 22371), (2, 22371), (3, 44035), (5, 22371)] Y words 44035
+SAT labels and Y permutations sha256 25b911725c8e93dd761a5dae56da9e7aa702c84eb2e826c2ec86d58c421610ea
+covered X,T U U 160
+covered X,T U T 160
+covered X,T T U 160
+covered X,T T T 160
+PASS inputs 5261 by prefix [(2, 6), (3, 5035), (4, 219), (5, 1)] placements left 0 LRAT bytes 382379373160 additions 2162128230

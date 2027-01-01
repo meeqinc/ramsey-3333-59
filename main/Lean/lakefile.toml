@@ -1,0 +1,932 @@
+name = "schurbounds"
+version = "0.1.0"
+defaultTargets = ["PatchFinal", "FiniteWindow", "DeleteChecks", "LocalEndpoints", "ExchangeCases", "NineResidual", "bankexport", "denseexport", "formulacheck", "ledgercheck", "livecheck", "lowexport", "mixedexport", "modelexport", "pairedcheck", "patchcheck", "pentexport", "rowexport", "slotexport", "sourcecheck"]
+
+[[lean_lib]]
+name = "AfterFiftyNine"
+
+[[lean_lib]]
+name = "BClasses"
+
+[[lean_lib]]
+name = "BCounts"
+
+[[lean_lib]]
+name = "BInternal"
+
+[[lean_lib]]
+name = "BLinks"
+
+[[lean_lib]]
+name = "BoardBoth"
+
+[[lean_lib]]
+name = "BoardColour"
+
+[[lean_lib]]
+name = "BoardContact"
+
+[[lean_lib]]
+name = "BoardContactBounds"
+
+[[lean_lib]]
+name = "BoardCuts"
+
+[[lean_lib]]
+name = "BoardCycle"
+
+[[lean_lib]]
+name = "BoardFinal"
+
+[[lean_lib]]
+name = "BoardFlat"
+
+[[lean_lib]]
+name = "BoardFree"
+
+[[lean_lib]]
+name = "BoardGrid"
+
+[[lean_lib]]
+name = "BoardGroups"
+
+[[lean_lib]]
+name = "BoardHigh"
+
+[[lean_lib]]
+name = "BoardInside"
+
+[[lean_lib]]
+name = "BoardLift"
+
+[[lean_lib]]
+name = "BoardLink"
+
+[[lean_lib]]
+name = "BoardMarked"
+
+[[lean_lib]]
+name = "BoardMarkedBounds"
+
+[[lean_lib]]
+name = "BoardNames"
+
+[[lean_lib]]
+name = "BoardPack"
+
+[[lean_lib]]
+name = "BoardSlots"
+
+[[lean_lib]]
+name = "BoardSorted"
+
+[[lean_lib]]
+name = "BoardStar"
+
+[[lean_lib]]
+name = "BoardTurn"
+
+[[lean_lib]]
+name = "BoardView"
+
+[[lean_lib]]
+name = "BoardWheel"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "ChartClass"
+
+[[lean_lib]]
+name = "ChoiceCNF"
+
+[[lean_lib]]
+name = "ClanBase"
+
+[[lean_lib]]
+name = "ClanEnds"
+
+[[lean_lib]]
+name = "ClanFinal"
+
+[[lean_lib]]
+name = "ClanSeal"
+
+[[lean_lib]]
+name = "ClanSquares"
+
+[[lean_lib]]
+name = "ClanSum"
+
+[[lean_lib]]
+name = "ClanThick"
+
+[[lean_lib]]
+name = "ClanTools"
+
+[[lean_lib]]
+name = "Clebsch"
+
+[[lean_lib]]
+name = "ColumnModels"
+
+[[lean_lib]]
+name = "CommonMarks"
+
+[[lean_lib]]
+name = "CommonSecond"
+
+[[lean_lib]]
+name = "CompactCNF"
+
+[[lean_lib]]
+name = "ContactAtlas"
+
+[[lean_lib]]
+name = "ContactCount"
+
+[[lean_lib]]
+name = "ContactData"
+
+[[lean_lib]]
+name = "ContactDataY"
+
+[[lean_lib]]
+name = "ContactFinal"
+
+[[lean_lib]]
+name = "ContactFrame"
+
+[[lean_lib]]
+name = "ContactMoves"
+
+[[lean_lib]]
+name = "ContactPass"
+
+[[lean_lib]]
+name = "ContactSelect"
+
+[[lean_lib]]
+name = "ContactStart"
+
+[[lean_lib]]
+name = "ContactTrace"
+
+[[lean_lib]]
+name = "CountFork"
+
+[[lean_lib]]
+name = "CrossFloor"
+
+[[lean_lib]]
+name = "Cuts59"
+
+[[lean_lib]]
+name = "Deficit"
+
+[[lean_lib]]
+name = "DeleteChecks"
+
+[[lean_lib]]
+name = "DenseArc"
+
+[[lean_lib]]
+name = "DenseBasis"
+
+[[lean_lib]]
+name = "DenseBatch"
+
+[[lean_lib]]
+name = "DenseBits"
+
+[[lean_lib]]
+name = "DenseExtend"
+
+[[lean_lib]]
+name = "DenseLinks"
+
+[[lean_lib]]
+name = "DenseMaps"
+
+[[lean_lib]]
+name = "DensePartial"
+
+[[lean_lib]]
+name = "DenseTags"
+
+[[lean_lib]]
+name = "DenseWheel"
+
+[[lean_lib]]
+name = "DoubleHit"
+
+[[lean_lib]]
+name = "DropFinish"
+
+[[lean_lib]]
+name = "DropOne"
+
+[[lean_lib]]
+name = "DropThreshold"
+
+[[lean_lib]]
+name = "EightCapacity"
+
+[[lean_lib]]
+name = "EightEnd"
+
+[[lean_lib]]
+name = "EightFlow"
+
+[[lean_lib]]
+name = "EightGroups"
+
+[[lean_lib]]
+name = "EightNear"
+
+[[lean_lib]]
+name = "EightTwo"
+
+[[lean_lib]]
+name = "ElevenLists"
+
+[[lean_lib]]
+name = "Exceptions"
+
+[[lean_lib]]
+name = "ExchangeCases"
+
+[[lean_lib]]
+name = "ExchangeCheck"
+
+[[lean_lib]]
+name = "ExchangeLabels"
+
+[[lean_lib]]
+name = "FifteenLift"
+
+[[lean_lib]]
+name = "FiftyNine"
+
+[[lean_lib]]
+name = "FiniteTransfer"
+
+[[lean_lib]]
+name = "FiniteWindow"
+
+[[lean_lib]]
+name = "FlatRows"
+
+[[lean_lib]]
+name = "ForkClear"
+
+[[lean_lib]]
+name = "ForkDense"
+
+[[lean_lib]]
+name = "ForkMarks"
+
+[[lean_lib]]
+name = "ForkMass"
+
+[[lean_lib]]
+name = "ForkWeight"
+
+[[lean_lib]]
+name = "FourteenA"
+
+[[lean_lib]]
+name = "FourteenA0"
+
+[[lean_lib]]
+name = "FourteenB"
+
+[[lean_lib]]
+name = "FourteenB0"
+
+[[lean_lib]]
+name = "FourteenB1"
+
+[[lean_lib]]
+name = "FourteenB2"
+
+[[lean_lib]]
+name = "FourteenB3"
+
+[[lean_lib]]
+name = "FourteenB4"
+
+[[lean_lib]]
+name = "FourteenB5"
+
+[[lean_lib]]
+name = "FourteenClass"
+
+[[lean_lib]]
+name = "FourteenData"
+
+[[lean_lib]]
+name = "FourteenMask"
+
+[[lean_lib]]
+name = "FourteenMatches"
+
+[[lean_lib]]
+name = "FourteenNames"
+
+[[lean_lib]]
+name = "FourteenOrder"
+
+[[lean_lib]]
+name = "FourteenPerm"
+
+[[lean_lib]]
+name = "FourteenPlace"
+
+[[lean_lib]]
+name = "FourteenRoot"
+
+[[lean_lib]]
+name = "FourteenTable"
+
+[[lean_lib]]
+name = "FourteenTree"
+
+[[lean_lib]]
+name = "GraphCNF"
+
+[[lean_lib]]
+name = "HighPair"
+
+[[lean_lib]]
+name = "HoleEnd"
+
+[[lean_lib]]
+name = "HoleLookup"
+
+[[lean_lib]]
+name = "HoleOne"
+
+[[lean_lib]]
+name = "HoleProof"
+
+[[lean_lib]]
+name = "HoleStage"
+
+[[lean_lib]]
+name = "JoinCount"
+
+[[lean_lib]]
+name = "JoinFactorCheck"
+
+[[lean_lib]]
+name = "JoinFactors"
+
+[[lean_lib]]
+name = "JoinFinal"
+
+[[lean_lib]]
+name = "JoinFlat"
+
+[[lean_lib]]
+name = "JoinFollow"
+
+[[lean_lib]]
+name = "JoinLift"
+
+[[lean_lib]]
+name = "JoinMinimal"
+
+[[lean_lib]]
+name = "JoinMove"
+
+[[lean_lib]]
+name = "JoinOrder"
+
+[[lean_lib]]
+name = "JoinOverlap"
+
+[[lean_lib]]
+name = "JoinPair"
+
+[[lean_lib]]
+name = "JoinProposal"
+
+[[lean_lib]]
+name = "JoinRoot"
+
+[[lean_lib]]
+name = "JoinRoutes"
+
+[[lean_lib]]
+name = "JoinShape"
+
+[[lean_lib]]
+name = "JoinSlots"
+
+[[lean_lib]]
+name = "JoinTally"
+
+[[lean_lib]]
+name = "JoinTiles"
+
+[[lean_lib]]
+name = "JoinWalk"
+
+[[lean_lib]]
+name = "LayerBands"
+
+[[lean_lib]]
+name = "LayerCaps"
+
+[[lean_lib]]
+name = "LayerClip"
+
+[[lean_lib]]
+name = "LayerFrame"
+
+[[lean_lib]]
+name = "LayerList"
+
+[[lean_lib]]
+name = "LayerPairs"
+
+[[lean_lib]]
+name = "LayerReduce"
+
+[[lean_lib]]
+name = "LayerSizes"
+
+[[lean_lib]]
+name = "LayerSlice"
+
+[[lean_lib]]
+name = "LayerWords"
+
+[[lean_lib]]
+name = "LedgerFinal"
+
+[[lean_lib]]
+name = "LedgerKeys"
+
+[[lean_lib]]
+name = "LedgerTrace"
+
+[[lean_lib]]
+name = "LedgerWitness"
+
+[[lean_lib]]
+name = "LiveCNF"
+
+[[lean_lib]]
+name = "LiveCompile"
+
+[[lean_lib]]
+name = "LiveFeed"
+
+[[lean_lib]]
+name = "LiveHint"
+
+[[lean_lib]]
+name = "LiveMarks"
+
+[[lean_lib]]
+name = "LiveStore"
+
+[[lean_lib]]
+name = "LocalAgreement"
+
+[[lean_lib]]
+name = "LocalEndpoints"
+
+[[lean_lib]]
+name = "LocalInputs"
+
+[[lean_lib]]
+name = "MarkedAtlas"
+
+[[lean_lib]]
+name = "MarkedCheck"
+
+[[lean_lib]]
+name = "MarkedChecks"
+
+[[lean_lib]]
+name = "MarkedFinal"
+
+[[lean_lib]]
+name = "MarkedMaps"
+
+[[lean_lib]]
+name = "MarkedPair"
+
+[[lean_lib]]
+name = "MarkedPool"
+
+[[lean_lib]]
+name = "MarkedProof"
+
+[[lean_lib]]
+name = "MarkedStart"
+
+[[lean_lib]]
+name = "MarkedWords"
+
+[[lean_lib]]
+name = "MixedDegree"
+
+[[lean_lib]]
+name = "MixedFinal"
+
+[[lean_lib]]
+name = "MixedFive"
+
+[[lean_lib]]
+name = "MixedKeys"
+
+[[lean_lib]]
+name = "MixedMask"
+
+[[lean_lib]]
+name = "MixedOnly"
+
+[[lean_lib]]
+name = "MixedOrder"
+
+[[lean_lib]]
+name = "MixedPatches"
+
+[[lean_lib]]
+name = "MixedPath"
+
+[[lean_lib]]
+name = "MixedProject"
+
+[[lean_lib]]
+name = "MixedProof"
+
+[[lean_lib]]
+name = "MixedSignature"
+
+[[lean_lib]]
+name = "MixedSpokes"
+
+[[lean_lib]]
+name = "MixedSubset"
+
+[[lean_lib]]
+name = "MixedTables"
+
+[[lean_lib]]
+name = "MixedTickets"
+
+[[lean_lib]]
+name = "NarrowRows"
+
+[[lean_lib]]
+name = "NineResidual"
+
+[[lean_lib]]
+name = "NoBox"
+
+[[lean_lib]]
+name = "NoPairBox"
+
+[[lean_lib]]
+name = "PairCover"
+
+[[lean_lib]]
+name = "PairPrice"
+
+[[lean_lib]]
+name = "PatchBanks"
+
+[[lean_lib]]
+name = "PatchFinal"
+
+[[lean_lib]]
+name = "PatchIndex"
+
+[[lean_lib]]
+name = "PatchInvariant"
+
+[[lean_lib]]
+name = "PentCodes"
+
+[[lean_lib]]
+name = "PentRows"
+
+[[lean_lib]]
+name = "Pivot"
+
+[[lean_lib]]
+name = "Preserve"
+
+[[lean_lib]]
+name = "Reach"
+
+[[lean_lib]]
+name = "RectBands"
+
+[[lean_lib]]
+name = "RectChart"
+
+[[lean_lib]]
+name = "RectCosts"
+
+[[lean_lib]]
+name = "RectDegree"
+
+[[lean_lib]]
+name = "RectFrame"
+
+[[lean_lib]]
+name = "RectInput"
+
+[[lean_lib]]
+name = "RectLabels"
+
+[[lean_lib]]
+name = "RectLayer"
+
+[[lean_lib]]
+name = "RectMixed"
+
+[[lean_lib]]
+name = "RectOrder"
+
+[[lean_lib]]
+name = "RectPaths"
+
+[[lean_lib]]
+name = "RectPentagon"
+
+[[lean_lib]]
+name = "RectPiece"
+
+[[lean_lib]]
+name = "RectPreserve"
+
+[[lean_lib]]
+name = "RectSelect"
+
+[[lean_lib]]
+name = "RectSlots"
+
+[[lean_lib]]
+name = "RectTint"
+
+[[lean_lib]]
+name = "RectTurn"
+
+[[lean_lib]]
+name = "RectTwin"
+
+[[lean_lib]]
+name = "RectWeight"
+
+[[lean_lib]]
+name = "RectWidth"
+
+[[lean_lib]]
+name = "RectWindow"
+
+[[lean_lib]]
+name = "RectWords"
+
+[[lean_lib]]
+name = "ResidualInput"
+
+[[lean_lib]]
+name = "RowBanks"
+
+[[lean_lib]]
+name = "RowProgram"
+
+[[lean_lib]]
+name = "Schur"
+
+[[lean_lib]]
+name = "SevenEnd"
+
+[[lean_lib]]
+name = "SevenGroups"
+
+[[lean_lib]]
+name = "SevenTwo"
+
+[[lean_lib]]
+name = "SevenWeight"
+
+[[lean_lib]]
+name = "SevenWindow"
+
+[[lean_lib]]
+name = "Shield"
+
+[[lean_lib]]
+name = "ShortRow"
+
+[[lean_lib]]
+name = "SixteenCases"
+
+[[lean_lib]]
+name = "SixteenPlace"
+
+[[lean_lib]]
+name = "SixteenTree"
+
+[[lean_lib]]
+name = "Sixty"
+
+[[lean_lib]]
+name = "SmallChoice"
+
+[[lean_lib]]
+name = "SmallInject"
+
+[[lean_lib]]
+name = "SourceBase"
+
+[[lean_lib]]
+name = "SourceChart"
+
+[[lean_lib]]
+name = "SourceCheck"
+
+[[lean_lib]]
+name = "SourceCycle"
+
+[[lean_lib]]
+name = "SourceFacts"
+
+[[lean_lib]]
+name = "SourceFinal"
+
+[[lean_lib]]
+name = "SourceFixed"
+
+[[lean_lib]]
+name = "SourceParse"
+
+[[lean_lib]]
+name = "SourcePerm"
+
+[[lean_lib]]
+name = "SourceStar"
+
+[[lean_lib]]
+name = "SourceVariable"
+
+[[lean_lib]]
+name = "StarExchange"
+
+[[lean_lib]]
+name = "StrictChain"
+
+[[lean_lib]]
+name = "StrictMarks"
+
+[[lean_lib]]
+name = "StrictProof"
+
+[[lean_lib]]
+name = "StrictRead"
+
+[[lean_lib]]
+name = "StrictRun"
+
+[[lean_lib]]
+name = "StrictSlots"
+
+[[lean_lib]]
+name = "TenPatterns"
+
+[[lean_lib]]
+name = "ThinFork"
+
+[[lean_lib]]
+name = "ThreeClasses"
+
+[[lean_lib]]
+name = "ThreePrices"
+
+[[lean_lib]]
+name = "ThreeReach"
+
+[[lean_lib]]
+name = "ThreeSolo"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Threshold59"
+
+[[lean_lib]]
+name = "TinyChoice"
+
+[[lean_lib]]
+name = "TriangleCases"
+
+[[lean_lib]]
+name = "TriangleIndex"
+
+[[lean_lib]]
+name = "TriangleProfile"
+
+[[lean_lib]]
+name = "TriangleSelect"
+
+[[lean_lib]]
+name = "TriangleTree"
+
+[[lean_lib]]
+name = "TwinCases"
+
+[[lean_lib]]
+name = "TwinIndex"
+
+[[lean_lib]]
+name = "TwinPlace"
+
+[[lean_lib]]
+name = "TwoAcross"
+
+[[lean_lib]]
+name = "Weigh"
+
+[[lean_lib]]
+name = "WeightProof"
+
+[[lean_lib]]
+name = "WeightedFork"
+
+[[lean_lib]]
+name = "WideOne"
+
+[[lean_lib]]
+name = "WindowChecks"
+
+[[lean_lib]]
+name = "Windows"
+
+[[lean_exe]]
+name = "bankexport"
+root = "BankExport"
+
+[[lean_exe]]
+name = "denseexport"
+root = "DenseExport"
+
+[[lean_exe]]
+name = "formulacheck"
+root = "FormulaReader"
+
+[[lean_exe]]
+name = "ledgercheck"
+root = "LedgerReader"
+
+[[lean_exe]]
+name = "livecheck"
+root = "LiveReader"
+
+[[lean_exe]]
+name = "lowexport"
+root = "LowExport"
+
+[[lean_exe]]
+name = "mixedexport"
+root = "MixedExport"
+
+[[lean_exe]]
+name = "modelexport"
+root = "ModelExport"
+
+[[lean_exe]]
+name = "pairedcheck"
+root = "LedgerReplay"
+
+[[lean_exe]]
+name = "patchcheck"
+root = "PatchReader"
+
+[[lean_exe]]
+name = "pentexport"
+root = "PentExport"
+
+[[lean_exe]]
+name = "rowexport"
+root = "RowExport"
+
+[[lean_exe]]
+name = "slotexport"
+root = "SlotExport"
+
+[[lean_exe]]
+name = "sourcecheck"
+root = "SourceReader"

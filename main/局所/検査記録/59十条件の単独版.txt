@@ -1,0 +1,12 @@
+Schur.upperOfTenLocal (m15 : Schur.MixedSideForbidden 15) (m16 : Schur.MixedSideForbidden 16) (nm : Schur.NoMark 59 16)
+  (P : ∀ (G : Schur.F59), ¬G.CrossAt 16 G.One) (X : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (five : ∀ (G : Schur.F59), ¬G.FiveFlat) (four : ∀ (G : Schur.F59), ¬G.FourFlat) (one : ∀ (G : Schur.F59), ¬G.WideOne)
+  (two : ∀ (G : Schur.F59), ¬G.ExactTwo) (weight : ∀ (G : Schur.F59), ¬G.WeightedFork) (χ : Fin 59 → Fin 59 → Fin 4) :
+  ∃ a b d, a < b ∧ b < d ∧ χ a b = χ a d ∧ χ a b = χ b d
+'Schur.upperOfTenLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.schurOfTenLocal (m15 : Schur.MixedSideForbidden 15) (m16 : Schur.MixedSideForbidden 16) (nm : Schur.NoMark 59 16)
+  (P : ∀ (G : Schur.F59), ¬G.CrossAt 16 G.One) (X : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (five : ∀ (G : Schur.F59), ¬G.FiveFlat) (four : ∀ (G : Schur.F59), ¬G.FourFlat) (one : ∀ (G : Schur.F59), ¬G.WideOne)
+  (two : ∀ (G : Schur.F59), ¬G.ExactTwo) (weight : ∀ (G : Schur.F59), ¬G.WeightedFork) {w : Nat → Nat} {N : Nat}
+  (ok : Schur.Valid w 7 N) : N ≤ 12222
+'Schur.schurOfTenLocal' depends on axioms: [propext, Classical.choice, Quot.sound]

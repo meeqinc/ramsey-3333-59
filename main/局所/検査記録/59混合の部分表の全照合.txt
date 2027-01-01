@@ -1,0 +1,21 @@
+15 T U NO nodes 14199686 low 0 high 4738
+15 U U NO nodes 46173605 low 405936 high 588855
+15 U T NO nodes 73865777 low 0 high 57864
+15 T T NO nodes 97194725 low 250449 high 488937
+16 T U NO nodes 146060 low 0 high 75
+16 U U NO nodes 12411821 low 442887 high 172642
+16 U T NO nodes 677123 low 0 high 3865
+16 T T NO nodes 8294030 low 226662 high 68785
+pairs 8 nodes 252962827 denied 2711695
+unique SHA-256 abe5489ed1d3d59ddb39b9556b4879d68fb9288770062d40b351c409d957c654
+unique L 1103600 by size [(7, 7911), (8, 128643), (9, 576687), (10, 390359)]
+unique H 1012460 by size [(6, 275), (7, 14713), (8, 92186), (9, 360703), (10, 544468), (11, 115)]
+H with unknown edges 703393
+7 count 7911 sig 455 693 seen 325 1 charts 2234232 first 250827 second 8 codes 693 matches 8 tests 8
+8 count 128643 sig 2007 4153 seen 1381 25 charts 1954953 first 452747 second 770 codes 4153 matches 770 tests 8639
+9 count 576687 sig 3017 7914 seen 1595 2 charts 1303302 first 184025 second 4 codes 7914 matches 4 tests 2294
+10 count 390359 sig 1480 5711 seen 511 0 charts 651651 first 29255 second 0 codes 5711 matches 0 tests 0
+queries 1103600 codes 18471 by size #[0, 0, 0, 0, 0, 0, 0, 7911, 128643, 576687, 390359, 0, 0, 0, 0] subsets 9438
+checked interval [0,651) subsets 6144138 matches 782 tests 10941
+Lean program checked H 1012460 L 1103600
+PASS 8 pairs local denials checked

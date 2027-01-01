@@ -1,0 +1,7 @@
+Schur.upperOfThreeLocal (m : Schur.MixedSideForbidden 16) (x : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (f : ∀ (G : Schur.F59), ¬G.FiveFlat) (χ : Fin 60 → Fin 60 → Fin 4) :
+  ∃ a b d, a < b ∧ b < d ∧ χ a b = χ a d ∧ χ a b = χ b d
+'Schur.upperOfThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schur.schurOfThreeLocal (m : Schur.MixedSideForbidden 16) (x : ∀ (G : Schur.F59), ¬G.CrossAt 15 G.Rich)
+  (f : ∀ (G : Schur.F59), ¬G.FiveFlat) {w : Nat → Nat} {N : Nat} (ok : Schur.Valid w 7 N) : N ≤ 12433
+'Schur.schurOfThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]

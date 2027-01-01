@@ -1,0 +1,10 @@
+covered X,T U U 160
+covered X,T U T 160
+covered X,T T U 160
+covered X,T T T 160
+PASS inputs 5261 by prefix [(2, 6), (3, 5035), (4, 219), (5, 1)] placements left 0 LRAT bytes 382379373160 additions 2162128230
+PASS family p selected 5261 modes [('2:0', 6), ('3:0', 4586), ('3:1', 358), ('3:2', 91), ('4:0', 212), ('4:1', 7), ('5:0', 1)]
+PASS stream counts 382379373160 2162128230
+snapshot 1231午後2135.zip cf60999672a64c0f31182003e32c82d6601e5cfebba1430cddd87f9215e7693c
+selected 59一色十六の排除.tsv 0f03511e93c3c4490a7c1f78c5a512d0fd7f274c0b6af794cd86d9702bb6dc23
+saved 59一色十六の排除.tsv

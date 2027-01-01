@@ -1,0 +1,1 @@
+PASS all keys 4 16680 inputs 16680 coordinates [('n59', 874), ('stable9', 15133), ('star9w0', 654), ('star9w1', 19)] sha256 4b51d8651c49c8e1d48b2395754c4dc17603a89a1e51eb4bcf8b4dd4fb0aef58

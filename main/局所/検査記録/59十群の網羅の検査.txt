@@ -1,0 +1,32 @@
+Coverage review only. Proof replay is a separate operation.
+Schur.fromTenInputs. The missing large case follows by HeavyFork.weighted.
+length 5 tested 6408963 eligible 800234
+length 4 tested 62056675 eligible 10246335
+PASS mixed 15 pairs 4 nodes 210374005
+checked m15 1 of 10
+PASS mixed 16 pairs 4 nodes 6924982
+checked m16 2 of 10
+PASS coverage and inputs S 265 [('cutsortthird', 10), ('n59', 255)] bytes 2964487485 additions 31660636
+PASS coverage and inputs S+ 265 [('hightwo', 7), ('n59', 258)] bytes 3154595168 additions 32706673
+PASS coverage and inputs E 1331 [('cutsortthird', 77), ('n59', 1254)] bytes 35570631168 additions 291699702
+PASS coverage and inputs E+ 1331 [('hightwo', 60), ('n59', 1260), ('stable9high', 11)] bytes 35467014546 additions 284923149
+checked nm 3 of 10
+covered X,T U U 160
+covered X,T U T 160
+covered X,T T U 160
+covered X,T T T 160
+PASS inputs 5261 by prefix [(2, 6), (3, 5035), (4, 219), (5, 1)] placements left 0 LRAT bytes 382379373160 additions 2162128230
+checked p 4 of 10
+PASS coverage and inputs X 4322 [('cutsortthird', 246), ('n59', 4067), ('stable9cut', 9)] bytes 133099137096 additions 1028921853
+checked x 5 of 10
+PASS coverage and inputs 5 6558 [('cutsortthird', 514), ('n59', 6009), ('stable9cut', 35)] bytes 202570691950 additions 1614707173
+checked five 6 of 10
+PASS coverage and inputs 4 16680 [('n59', 874), ('stable9', 15133), ('star9w0', 654), ('star9w1', 19)] bytes 1201133533175 additions 7021971156
+checked four 7 of 10
+PASS 15 long rows 664 bounds {7: 30, 15: 634} nodes 6938369726 last checks 566289369
+checked one 8 of 10
+PASS 14 long rows 664 bounds {1: 441, 2: 223} nodes 24630396437 last checks 301500500
+checked two 9 of 10
+PASS weighted 664 nodes 16245770252 arcs 99350213811
+checked weighted 10 of 10
+PASS records for all 10 inputs. Coverage only.
