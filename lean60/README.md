@@ -11,4 +11,5 @@ Needed: `elan` with the Lean version in `lean-toolchain`. No Mathlib, no SAT sol
 
 * `Schur.upper60` (in `LaceFinal.lean`): every function from pairs in `Fin 60` to `Fin 4` has three increasing vertices whose three edges have the same colour.
 * `Schur.schurFrom60`: a division of 1, ..., N into seven classes without a solution of x + y = z inside a class (x = y allowed) has N ≤ 12433.
+* `Registry60.lean` states both bounds in the form used by the registry [Leaps in Bounds](https://leapsinbounds.org). It is not in the archive. Put it next to the other files and run `LEAN_PATH=checked lean Registry60.lean` after `check.sh`.
 * `LaceShort.lean` and `LacePins.lean` contain the argument outlined in the paper.
