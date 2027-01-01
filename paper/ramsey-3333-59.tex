@@ -431,8 +431,14 @@ The programs, the Lean files for Theorem~\ref{thm:red}, the ledgers with one lin
 \section*{Use of AI and verification of the proof}
 This work was carried out under the direction of the author, with AI systems doing most of the mathematical, programming and writing work. The systems used were OpenAI Codex (GPT-6.3 Astra) and Anthropic's Claude (mainly Fable 5.2 and Opus 5.6).
 
-Lean's kernel has checked Theorem~\ref{thm:red}, that is, the step from the ten finite statements to the main theorem, and Theorem~\ref{thm:pure}. The computations behind the ten statements were checked as described in Section~\ref{sec:comp}.
-The proof has not yet been reviewed by an independent mathematician, and the author, who is not a mathematician, has relied on these checks rather than on a line-by-line verification. Comments and corrections are welcome.
+The proof was checked by computer in the following ways.
+\begin{itemize}
+\item \emph{The reasoning.} Lean's kernel has checked Theorem~\ref{thm:red}, that is, the step from the ten finite statements to the main theorem. It has also checked the whole of Theorem~\ref{thm:pure}.
+\item \emph{The computations, twice.} Each of the ten finite statements was established by two sets of programs, written separately by two different AI systems. Both computations are complete, and they agree on all ten statements: no instance has a solution.
+\item \emph{The SAT solver.} In the main computation every refutation found by the solver was accepted by a separate checking routine.
+\item \emph{The records.} The programs and a ledger with one line per instance are public, so that every computation can be repeated.
+\end{itemize}
+Section~\ref{sec:comp} gives the details, including what the two computations have in common. The author, who is not a mathematician, has relied on these checks rather than on a line-by-line verification, and the proof has not yet been reviewed by an independent mathematician. Comments and corrections are welcome.
 
 \begin{thebibliography}{99}\small
 \bibitem{Cad} F.~Pollitt, M.~Fleury, K.~Fazekas, N.~Froleyks, A.~Schidler, D.~Schreiber and A.~Biere, CaDiCaL 3.0 (tool paper), \emph{SAT 2026}, LIPIcs 377, 40:1--40:14, 2026.
